@@ -1,7 +1,7 @@
 """Record source data-quality warnings without changing the clinical rows.
 
 The 30-day cutoff is a project review flag. It is not an OMOP rule.
-Later CDM tables can append issues with the same columns.
+Domain builders append issues with the same columns.
 """
 
 from datetime import datetime

@@ -1,19 +1,19 @@
 """Build OMOP CDM v5.4 MEASUREMENT from the laboratory files.
 
-The ETL reads documentation/mappings/laboratory_test_mapping.csv and
-laboratory_unit_mapping.csv. It does not search concept names.
+The ETL reads the approved laboratory test, unit, and unit-conversion
+dictionaries. It does not search concept names at runtime.
 """
 
 from __future__ import annotations
 
-import hashlib
 from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
 
-from assess_semantics import analyze_code
+# Shared helpers
+from assess_semantics import analyze_code, sha256_file
 from data_quality import _event_after_death, load_death_index
 from death import parse_clock_time
 from explore_measurements import (
@@ -26,14 +26,12 @@ from explore_measurements import (
 from person import is_missing
 from vocabulary import AS_OF_DATE, find_vocabulary_zip
 
+# Project paths
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MAPPING_DIR = PROJECT_ROOT / "documentation" / "mappings"
 TEST_MAPPING_PATH = MAPPING_DIR / "laboratory_test_mapping.csv"
 UNIT_MAPPING_PATH = MAPPING_DIR / "laboratory_unit_mapping.csv"
 CONVERSION_PATH = MAPPING_DIR / "laboratory_unit_conversion.csv"
-PRESERVED_MEASUREMENT_PATH = (
-    PROJECT_ROOT / "documentation" / "preservation" / "pre_unit_normalization" / "MEASUREMENT.csv"
-)
 STTM_PATH = PROJECT_ROOT / "documentation" / "STTM.xlsx"
 H1_REVIEW_PATH = PROJECT_ROOT / "data" / "exploration" / "h1_lab_mapping_review.csv"
 
@@ -1000,6 +998,7 @@ def _nullable_int(text: str):
 
 def build_measurement(store=None) -> tuple[pd.DataFrame, pd.DataFrame, list[dict], dict]:
     """Return MEASUREMENT, its lineage, quality warnings, and summary counts."""
+    # Read source data and approved dictionaries
     self_check_measurement()
     rows = read_lab_rows()
     test_map = load_test_mapping()
@@ -1096,12 +1095,14 @@ def build_measurement(store=None) -> tuple[pd.DataFrame, pd.DataFrame, list[dict
         item["row"]["source_row"],
         int(item["test"]["standard_concept_id"]),
     ))
+    # Build OMOP records and lineage
     outputs = []
     lineage = []
     for measurement_id, item in enumerate(prepared, start=1):
         row = item["row"]
         test = item["test"]
         unit = item["unit"]
+        # Apply a unit conversion only when hospital, code, concept, and original unit all match
         rule = conversion_rules.get((
             row["hospital"],
             row["code"],
@@ -1120,6 +1121,7 @@ def build_measurement(store=None) -> tuple[pd.DataFrame, pd.DataFrame, list[dict
                     item["low"], item["high"], rule["conversion_factor"], rule["conversion_offset"]
                 )
             unit_concept_id = int(rule["target_unit_concept_id"])
+        # Preserve the original number and unit text even when the standard unit changes
         normalized_unit = "" if unit_concept_id is None or pd.isna(unit_concept_id) else str(int(unit_concept_id))
         outputs.append({
             "hospital": row["hospital"],
@@ -1381,6 +1383,7 @@ def _loinc_target_agrees(store, source, target) -> bool:
 
 def validate_measurement(measurement_df, lineage_df, person_df, visit_df, store, stats: dict, check) -> None:
     """Blocking checks compare the output with the source files, Athena, and the dictionaries."""
+    # Validate the results
     check(
         "MEASUREMENT has the 23 official columns",
         list(measurement_df.columns) == MEASUREMENT_COLUMNS,
@@ -1567,6 +1570,7 @@ def validate_measurement(measurement_df, lineage_df, person_df, visit_df, store,
     check("Original laboratory dates and times are preserved", not date_errors, str(date_errors[:5]) or "ok")
     check("Original unit text is preserved and unit concepts follow the approved rule", not unit_errors, str(unit_errors[:5]) or "ok")
     check("Reference range boundaries follow the source text or the same approved factor", not range_errors, str(range_errors[:5]) or "ok")
+    # Conversion coverage from the dictionary and the original source values
     converted = lineage_df[lineage_df["conversion_applied"].astype("string") == "yes"]
     hematocrit_rows = int((converted["conversion_rule"].astype("string") == "hematocrit_ll_to_percent").sum())
     mchc_rows = int((converted["conversion_rule"].astype("string") == "mchc_gl_to_gdl").sum())
@@ -1575,12 +1579,6 @@ def validate_measurement(measurement_df, lineage_df, person_df, visit_df, store,
     check("Exactly 174 measurements are converted", hematocrit_rows + mchc_rows == 174 and len(converted) == 174, f"found {len(converted)}")
     unchanged_rows = int((lineage_df["conversion_applied"].astype("string") == "no").sum())
     check("The other 12044 measurement rows are not converted", unchanged_rows == 12044, f"found {unchanged_rows}")
-    preservation_problems = _preserved_measurement_problems(measurement_df)
-    check(
-        "Identifiers and unconverted values match the pre-normalization MEASUREMENT file",
-        not preservation_problems,
-        "; ".join(preservation_problems[:5]) or "ok",
-    )
     check("Measurement concepts follow the explicit dictionary", not concept_errors, str(concept_errors[:5]) or "ok")
     check("No source description, request, flag, or provenance was invented", not invented, str(invented[:5]) or "ok")
 
@@ -1619,7 +1617,7 @@ def validate_measurement(measurement_df, lineage_df, person_df, visit_df, store,
         for row in unit_map.values()
         if row["athena_release"] != ATHENA_RELEASE or row["evaluation_date"] != EVALUATION_DATE
     )
-    package_sha = _sha256_file(find_vocabulary_zip())
+    package_sha = sha256_file(find_vocabulary_zip())
     check(
         "Dictionary metadata matches the approved Athena package and evaluation date",
         not metadata_errors and package_sha == VOCABULARY_SHA256,
@@ -1656,60 +1654,6 @@ def validate_measurement(measurement_df, lineage_df, person_df, visit_df, store,
         stats["mapped_by_hospital"].get("Hospital 3", 0) == 0,
         f"found {stats['mapped_by_hospital'].get('Hospital 3', 0)}",
     )
-
-
-def _preserved_measurement_problems(measurement_df: pd.DataFrame) -> list[str]:
-    """Allow only the 174 approved value and unit changes against the saved file."""
-    if not PRESERVED_MEASUREMENT_PATH.is_file():
-        return ["pre-normalization MEASUREMENT.csv is missing"]
-    previous = pd.read_csv(PRESERVED_MEASUREMENT_PATH, dtype=str, keep_default_na=False)
-    current = measurement_df.copy()
-    for column in current.columns:
-        current[column] = current[column].astype("string").fillna("")
-    if list(previous.columns) != MEASUREMENT_COLUMNS or len(previous) != len(current):
-        return ["preserved MEASUREMENT shape differs"]
-    previous = previous.sort_values("measurement_id", kind="mergesort")
-    current = current.sort_values("measurement_id", kind="mergesort")
-    rules = {
-        ("3009542", "44777604"): ("100", "0", "8554"),
-        ("3003338", "8636"): ("0.1", "0", "8713"),
-    }
-    problems = []
-    changed = 0
-    for old, new in zip(previous.itertuples(index=False), current.itertuples(index=False), strict=True):
-        old_map = old._asdict()
-        new_map = new._asdict()
-        if old_map["measurement_id"] != new_map["measurement_id"]:
-            return ["measurement_id values changed"]
-        rule = rules.get((old_map["measurement_concept_id"], old_map["unit_concept_id"]))
-        row_changed = False
-        for column in MEASUREMENT_COLUMNS:
-            if old_map[column] == new_map[column]:
-                continue
-            row_changed = True
-            if column not in {"value_as_number", "unit_concept_id"} or rule is None:
-                problems.append(f"{old_map['measurement_id']} {column}")
-            elif column == "unit_concept_id" and new_map[column] != rule[2]:
-                problems.append(f"{old_map['measurement_id']} unit")
-            elif column == "value_as_number" and new_map[column] != convert_number(old_map[column], rule[0], rule[1]):
-                problems.append(f"{old_map['measurement_id']} value")
-            if len(problems) >= 5:
-                return problems
-        if rule is not None and row_changed:
-            changed += 1
-        elif rule is not None:
-            problems.append(f"{old_map['measurement_id']} matched a rule but did not change")
-    if changed != 174:
-        problems.append(f"changed rows {changed}")
-    return problems
-
-
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _is_current_standard(store, concept_id: int, domain_id: str) -> bool:

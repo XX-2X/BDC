@@ -1092,6 +1092,7 @@ def _issue(issue_type: str, category: str, row: dict, when: str, description: st
 
 def build_drug_exposure(person_df: pd.DataFrame, visit_df: pd.DataFrame, store=None):
     """Return DRUG_EXPOSURE, its lineage, warnings, and summary counts."""
+    # Read source data and approved drug dictionaries
     self_check_drug_exposure()
     rows = read_drug_rows()
     store = _usable_store(store, rows)
@@ -1102,6 +1103,8 @@ def build_drug_exposure(person_df: pd.DataFrame, visit_df: pd.DataFrame, store=N
     if not _same_rows(expected_products, products, PRODUCT_COLUMNS) or not _same_rows(expected_routes, routes, ROUTE_COLUMNS):
         raise RuntimeError("The saved drug dictionaries do not match the current Athena review. They were not used.")
     _verify_dictionary(store, products, routes)
+
+    # Map source codes to standard concepts
     product_map = defaultdict(list)
     for row in products:
         product_map[(row["hospital"], row["source_vocabulary"], row["source_code"])].append(row)
@@ -1117,6 +1120,8 @@ def build_drug_exposure(person_df: pd.DataFrame, visit_df: pd.DataFrame, store=N
         }
         for row in visit_df.itertuples(index=False)
     }
+
+    # Build OMOP records and record data quality issues
     built = []
     issues = []
     end_after_visit = Counter()

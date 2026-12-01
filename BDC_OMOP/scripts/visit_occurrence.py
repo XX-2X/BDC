@@ -275,6 +275,7 @@ def _excluded_end_dates(source_dir: Path) -> dict:
 
 def build_visit_occurrence(source_dir: Path | None = None, events: list | None = None):
     """Return VISIT_OCCURRENCE and the included events used to derive it."""
+    # Read source data
     source_dir = SOURCE_DIR if source_dir is None else Path(source_dir)
     account = None
     if events is None:
@@ -286,6 +287,7 @@ def build_visit_occurrence(source_dir: Path | None = None, events: list | None =
                 + _describe_undated_episodes(account["episodes_without_dates"])
             )
 
+    # Build OMOP records from the earliest and latest dated events of each episode
     grouped = {}
     first_seen = []
     for event in events:
@@ -370,6 +372,7 @@ def validate_visit_occurrence(
     source_dir: Path | None = None,
 ) -> tuple:
     """Return blocking checks and the visit counts by hospital."""
+    # Validate the results against PERSON and the source episodes
     source_dir = SOURCE_DIR if source_dir is None else Path(source_dir)
     results = []
     check = _check

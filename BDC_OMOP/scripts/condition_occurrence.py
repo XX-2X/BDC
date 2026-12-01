@@ -281,6 +281,7 @@ def _condition_stub(row: dict, concept_id: int, source_concept_id: int) -> dict:
 
 def build_condition_occurrence(store=None, source_dir: Path | None = None):
     """Return the official table, the lineage table, quality issues, and counts."""
+    # Read source data
     rows = read_diagnosis_rows(source_dir)
     if store is None:
         store = _load_store(rows)
@@ -289,11 +290,13 @@ def build_condition_occurrence(store=None, source_dir: Path | None = None):
     if Path(store.zip_path).resolve() != find_vocabulary_zip().resolve():
         raise ValueError("Vocabulary index was built from a different package than data/vocabulary.")
 
+    # Map source codes to standard concepts
     keys = sorted({(row["vocabulary_id"], row["diagnosis_code"]) for row in rows if row["vocabulary_id"] and row["diagnosis_code"]})
     analyses = {key: analyze_code(store, key[0], key[1], "Condition") for key in keys}
     other_names = _description_index(store, analyses)
     duplicate_rows, duplicate_groups = _duplicate_rows(rows)
 
+    # Build OMOP records and record data quality issues
     outputs = []
     lineage = []
     issues = []
