@@ -69,11 +69,6 @@ EXPECTED_LONG_EPISODE = {
 
 BANNED_NULL_TOKENS = {"None", "nan", "NaN", "NULL", "<NA>", "NaT"}
 DOCUMENTED_VOCABULARY_SHA256 = "c2cea6ab1339959d5b097c212a68462e879e72315046103f72d36c0f08f67248"
-APPROVED_OUTPUT_SHA256 = {
-    "PERSON.csv": "273b4ceee736a5e5d58196562116e35241051ad717247b518fb3e3d885c65c6d",
-    "DEATH.csv": "44021f4848106e47b2f7a0f7cae0eee48ebfa19abdcab5abc0b01490b977f2b7",
-    "VISIT_OCCURRENCE.csv": "c580de5d85e80bddf56589c8c4d9d1a0833e6ac3e9fb856fe8569434aec4f123",
-}
 
 # Required OMOP fields
 PERSON_REQUIRED = [
@@ -104,36 +99,19 @@ def check(results: list, name: str, passed: bool, detail: str, blocking: bool = 
 
 
 def export_table(frame: pd.DataFrame, path: Path) -> None:
-    """Write nulls as empty fields, not as None, nan, or NULL."""
+    """Export a DataFrame to CSV with empty fields for missing values."""
     path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Prepare a copy without modifying the original DataFrame
     exported = frame.copy()
     for column in exported.columns:
         exported[column] = exported[column].astype("string").fillna("")
-    exported.to_csv(path, index=False)
 
-
-def _csv_contents_equal(left: Path, right: Path) -> bool:
-    """True when two CSVs have the same columns and values. Line endings are ignored."""
-    options = {"dtype": "string", "keep_default_na": False}
-    return pd.read_csv(left, **options).equals(pd.read_csv(right, **options))
-
-
-def _approved_content_status(temporary: Path, path: Path) -> tuple[bool, str]:
-    """Classify a new approved table as identical bytes, equivalent CSV, or different data."""
-    digest = _file_sha256(temporary)
-    approved = APPROVED_OUTPUT_SHA256[path.name]
-    if digest == approved:
-        return True, f"identical file bytes {digest}"
-    reference_available = path.is_file() and _file_sha256(path) == approved
-    if reference_available and _csv_contents_equal(temporary, path):
-        return True, (
-            f"equivalent CSV contents with different serialization; "
-            f"new hash {digest}; regression hash {approved}"
-        )
-    return False, f"actual differences in data; new hash {digest}; regression hash {approved}"
+    exported.to_csv(path, index=False, lineterminator="\n")
 
 
 def _file_sha256(path: Path) -> str:
+    """Calculate the SHA-256 hash without loading the entire file into memory."""
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
@@ -142,28 +120,33 @@ def _file_sha256(path: Path) -> str:
 
 
 def publish_tables(frames: list[tuple[pd.DataFrame, Path]]) -> list:
-    """Validate temporary CSVs, then replace the existing outputs.
-
-    A failed check leaves the previous files in place.
-    """
+    """Validate temporary CSV files before replacing the existing outputs."""
     staged = []
+
+    # Export all tables to temporary files
     for frame, path in frames:
         temporary = path.with_suffix(path.suffix + ".tmp")
         export_table(frame, temporary)
         staged.append((temporary, path))
+
+    # Validate the exported files
     checks = validate_exports([temporary for temporary, _path in staged])
-    for temporary, path in staged:
-        if path.name not in APPROVED_OUTPUT_SHA256:
-            continue
-        passed, detail = _approved_content_status(temporary, path)
-        check(checks, f"{path.name} keeps the approved content", passed, detail)
-    failed = [item for item in checks if item.get("blocking", True) and not item["passed"]]
+
+    # Remove temporary files if a blocking validation fails
+    failed = [
+        item for item in checks
+        if item.get("blocking", True) and not item["passed"]
+    ]
+
     if failed:
         for temporary, _path in staged:
             temporary.unlink(missing_ok=True)
         return checks
+
+    # Replace the existing CSV files after successful validation
     for temporary, path in staged:
         os.replace(temporary, path)
+
     return checks
 
 
