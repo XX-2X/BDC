@@ -1,6 +1,9 @@
-"""Run the PERSON, DEATH, and VISIT_OCCURRENCE ETL and write the CSV outputs.
+"""Run the ETL for PERSON, DEATH, VISIT_OCCURRENCE,
+CONDITION_OCCURRENCE, MEASUREMENT and DRUG_EXPOSURE.
 
-Run from any directory:
+Validate the results and export the CSV files.
+
+Run from the project root:
 
     python scripts/main.py
 """
