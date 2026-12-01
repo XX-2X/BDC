@@ -74,6 +74,8 @@ APPROVED_OUTPUT_SHA256 = {
     "DEATH.csv": "44021f4848106e47b2f7a0f7cae0eee48ebfa19abdcab5abc0b01490b977f2b7",
     "VISIT_OCCURRENCE.csv": "c580de5d85e80bddf56589c8c4d9d1a0833e6ac3e9fb856fe8569434aec4f123",
 }
+
+# Required OMOP fields
 PERSON_REQUIRED = [
     "person_id",
     "gender_concept_id",
@@ -82,6 +84,8 @@ PERSON_REQUIRED = [
     "ethnicity_concept_id",
 ]
 DEATH_REQUIRED = ["person_id", "death_date"]
+
+# Expected concept values according to the STTM
 PERSON_CONCEPT_ZERO = ["gender_concept_id", "race_concept_id", "ethnicity_concept_id"]
 PERSON_CONCEPT_NULL = [
     "race_source_concept_id",
