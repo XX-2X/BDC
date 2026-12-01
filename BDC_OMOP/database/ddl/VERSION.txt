@@ -1,0 +1,7 @@
+OHDSI/CommonDataModel tag v5.4.3
+commit 746a15e0fb36a95ba6cc0993737f1273bbad92f2
+files inst/ddl/5.4/postgresql/OMOPCDM_postgresql_5.4_ddl.sql
+files inst/ddl/5.4/postgresql/OMOPCDM_postgresql_5.4_primary_keys.sql
+files inst/ddl/5.4/postgresql/OMOPCDM_postgresql_5.4_constraints.sql
+files inst/ddl/5.4/postgresql/OMOPCDM_postgresql_5.4_indices.sql
+source https://github.com/OHDSI/CommonDataModel/tree/v5.4.3/inst/ddl/5.4/postgresql

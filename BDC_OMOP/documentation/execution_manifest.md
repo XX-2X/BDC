@@ -1,0 +1,249 @@
+# Execution manifest
+
+Execution date: 2026-11-30T22:51:26
+Python: 3.12.0
+pandas: 3.1.1
+numpy: 2.5.4
+
+## Source files
+- `diagnosticos_hospital1.csv`: 1460226470ef98cfa218c1d17bbb1ce7a038fbf54e3782852f715e5b33cde2e8
+- `diagnosticos_hospital2.csv`: e0e13a9418eafda882242a25f5771c94ee1cf664017c9f69eb513d2f2b7fe982
+- `diagnosticos_hospital3.csv`: 1cdf7885c7d8273d41f4247dc24f6616f19f6178c54747ffe90f655b10ae63e9
+- `farmacos_hospital1.csv`: a488d8830a1bae47b43a41859d5331ac83b2e0fb5b413a8501da8a8bd4285887
+- `farmacos_hospital2.csv`: 87ffe80104da006e38087304de0a5d1c93cb9b0e1d9de03af4db139d88daaa1b
+- `farmacos_hospital3.csv`: 0336972d5ec65b711a49cdf709f7d36926202bab6e1e59786145f4719648c4fa
+- `laboratorio_hospital1.csv`: a3698beb76d9a4d8df0fbfe8b34168cb509616e1f424cb21a586e055fa42da48
+- `laboratorio_hospital2.csv`: 9233fda832c53be63f889df939cd2712b71b95710a86878a9fb543056f81fc7a
+- `laboratorio_hospital3.csv`: 5df6bb514f398d6398af2a6b8f7626f1312a1bd6fc5645a51bd2f62a111a48a0
+- `paciente_hospital1.csv`: 274101e6635ad987b2b66f1bb6075d6839a6302dc68e6d03c1ba46100b45ee05
+- `paciente_hospital2.csv`: b080dc620063d541ebebfaae8574bdef9d6feb4dbfc2e40baea05d41a044e59c
+- `paciente_hospital3.csv`: 75c48b8cbc41ea3c8f7793a92dddd159968c54fd934bd6b1afa1d7b130b68e16
+- `signos_vitales_hospital1.csv`: bb8bc33c67855633a55610ec18dfa706572dbc8ef494ba697d9b2290b660e9e7
+- `signos_vitales_hospital2.csv`: 40a4f8a507d8a859fed36e84f34272a6c6a82bb7dbb825f96befb11b017e4815
+- `signos_vitales_hospital3.csv`: 7eaa0fb6566fd69b04eecfdecc2f1edc4c2482152a874a97a073ccb055545aef
+
+## Vocabulary package
+- `vocabulary_download_v5_{c45316fe-0f11-45ec-a48d-72f96ef73a1c}_1795984245698.zip`: c2cea6ab1339959d5b097c212a68462e879e72315046103f72d36c0f08f67248
+
+## Mapping dictionaries
+- `drug_product_mapping.csv`: dc3e849e9ff157364acf687df3fcc499304a10f2f2955c8f579f4c98f966638c
+- `drug_route_mapping.csv`: f5d7df887c1f2638e0cdbd2ad730857e6a21721eecb372c1135c7d6cec2a6bd6
+- `laboratory_test_mapping.csv`: 103ac970d9ca8af5648a137d626300a2f348732eb994d8669a5c633a006bb92a
+- `laboratory_unit_conversion.csv`: 13314c585a8ec94b98243dc020339ab14de4d5475b780bd48c31c465d87207cf
+- `laboratory_unit_mapping.csv`: 56ee559042913f1d699b8a7260db6f226721abe5696a32215bc33d7d891e6793
+
+## Output files
+- `PERSON.csv`: 273b4ceee736a5e5d58196562116e35241051ad717247b518fb3e3d885c65c6d
+- `DEATH.csv`: 44021f4848106e47b2f7a0f7cae0eee48ebfa19abdcab5abc0b01490b977f2b7
+- `VISIT_OCCURRENCE.csv`: c580de5d85e80bddf56589c8c4d9d1a0833e6ac3e9fb856fe8569434aec4f123
+- `CONDITION_OCCURRENCE.csv`: 011b5e074edde31a059496884809f8967ec3141931ff3004a74bf6961ec89f92
+- `diagnosis_lineage.csv`: 53dd965de7521b2174a8a21f667f68cac3d153c83fd2be4941a328ade8f5da0b
+- `MEASUREMENT.csv`: 3b68805cb69753ce5edec49d5e23f31a58ac4218fa5d61fe4ffe6b9839f56fac
+- `measurement_lineage.csv`: 66ea1f80529f7e512e16da8aa6cab8ea77d4804c22e789bff0dfcca0bcea0875
+- `DRUG_EXPOSURE.csv`: 8c46dc2301a2cedf77b251bef59c7a97ba13868c36d0876ee12672d3593ba750
+- `drug_lineage.csv`: 7b3955787c52f0e6a532bc32420a934b1160a6a9db225440ef8bc43984fd53ee
+- `data_quality_issues.csv`: 93eab834baa56ca70d96bbc4298c3dd518e284b2c15ef3645afe31d48e7e2fbc
+
+## Row counts
+- `PERSON.csv`: 300
+- `DEATH.csv`: 40
+- `VISIT_OCCURRENCE.csv`: 1825
+- `CONDITION_OCCURRENCE.csv`: 10580
+- `diagnosis_lineage.csv`: 13884
+- `MEASUREMENT.csv`: 12218
+- `measurement_lineage.csv`: 12218
+- `DRUG_EXPOSURE.csv`: 8301
+- `drug_lineage.csv`: 8301
+- `data_quality_issues.csv`: 20626
+
+## Validation
+- passed (blocking): PERSON columns follow OMOP CDM v5.4
+- passed (blocking): DEATH columns follow OMOP CDM v5.4
+- passed (blocking): person_id is unique and not null
+- passed (blocking): PERSON.person_id has no nulls
+- passed (blocking): PERSON.gender_concept_id has no nulls
+- passed (blocking): PERSON.year_of_birth has no nulls
+- passed (blocking): PERSON.race_concept_id has no nulls
+- passed (blocking): PERSON.ethnicity_concept_id has no nulls
+- passed (blocking): DEATH.person_id has no nulls
+- passed (blocking): DEATH.death_date has no nulls
+- passed (blocking): Every DEATH person_id exists in PERSON
+- passed (blocking): At most one DEATH row per person
+- passed (blocking): Birth date components match birth_datetime at 00:00:00
+- passed (blocking): Death dates are valid and agree with death_datetime
+- passed (blocking): Every death_date is after the person's birth date
+- passed (blocking): No invented concept IDs
+- passed (blocking): gender_source_concept_id is 0 only when a local sex code exists
+- passed (blocking): PERSON.location_id is null
+- passed (blocking): PERSON.provider_id is null
+- passed (blocking): PERSON.care_site_id is null
+- passed (blocking): Original person identifiers are preserved and no person is lost
+- passed (blocking): Hospital 1 sex codes are preserved and no sex is invented
+- passed (blocking): DEATH rows match valid source dates and original times only
+- passed (regression): Current dataset has 300 PERSON rows
+- passed (regression): Current dataset has 40 DEATH rows
+- passed (regression): Current dataset has 14 deaths for Hospital 1
+- passed (regression): Current dataset has 11 deaths for Hospital 2
+- passed (regression): Current dataset has 15 deaths for Hospital 3
+- passed (regression): Current dataset has 14 death_datetime values and 26 nulls
+- passed (blocking): VISIT_OCCURRENCE columns follow OMOP CDM v5.4
+- passed (blocking): visit_occurrence_id is unique and not null
+- passed (blocking): VISIT_OCCURRENCE.visit_occurrence_id has no nulls
+- passed (blocking): VISIT_OCCURRENCE.person_id has no nulls
+- passed (blocking): VISIT_OCCURRENCE.visit_concept_id has no nulls
+- passed (blocking): VISIT_OCCURRENCE.visit_start_date has no nulls
+- passed (blocking): VISIT_OCCURRENCE.visit_end_date has no nulls
+- passed (blocking): VISIT_OCCURRENCE.visit_type_concept_id has no nulls
+- passed (blocking): Every VISIT_OCCURRENCE person_id exists in PERSON
+- passed (blocking): visit_end_date is on or after visit_start_date
+- passed (blocking): No invented visit concept IDs or visit details
+- passed (blocking): Every included source row is dated or recorded as undated
+- passed (blocking): Every episode has at least one usable event date
+- passed (blocking): Each episode belongs to one patient and one hospital
+- passed (blocking): No episode was lost or added
+- passed (blocking): Visit dates match the earliest and latest included event dates
+- passed (blocking): Visit person_id matches the source episode
+- passed (blocking): Prescription end dates are not used as visit dates
+- passed (blocking): Included clinical rows were not dropped before the visit dates were derived
+- passed (regression): Current dataset has 1825 VISIT_OCCURRENCE rows
+- passed (regression): Current dataset has 675 visits for Hospital 1
+- passed (regression): Current dataset has 591 visits for Hospital 2
+- passed (regression): Current dataset has 559 visits for Hospital 3
+- passed (regression): Episode 1006738901 keeps its observed 598-day interval
+- passed (regression): Current dataset has 2446 EVENT_AFTER_DEATH warnings for Hospital 1
+- passed (regression): Current dataset has 1630 EVENT_AFTER_DEATH warnings for Hospital 2
+- passed (regression): Current dataset has 2306 EVENT_AFTER_DEATH warnings for Hospital 3
+- passed (regression): Current dataset has 61 VISIT_START_AFTER_DEATH warnings for Hospital 1
+- passed (regression): Current dataset has 25 VISIT_START_AFTER_DEATH warnings for Hospital 2
+- passed (regression): Current dataset has 43 VISIT_START_AFTER_DEATH warnings for Hospital 3
+- passed (regression): Current dataset has 61 VISIT_END_AFTER_DEATH warnings for Hospital 1
+- passed (regression): Current dataset has 26 VISIT_END_AFTER_DEATH warnings for Hospital 2
+- passed (regression): Current dataset has 43 VISIT_END_AFTER_DEATH warnings for Hospital 3
+- passed (regression): Current dataset has 10 LONG_VISIT_DURATION warnings for Hospital 1
+- passed (regression): Current dataset has 5 LONG_VISIT_DURATION warnings for Hospital 2
+- passed (regression): Current dataset has 6 LONG_VISIT_DURATION warnings for Hospital 3
+- passed (regression): Current dataset has 3 LONG_GAP_BETWEEN_EVENTS warnings for Hospital 1
+- passed (regression): Current dataset has 0 LONG_GAP_BETWEEN_EVENTS warnings for Hospital 2
+- passed (regression): Current dataset has 2 LONG_GAP_BETWEEN_EVENTS warnings for Hospital 3
+- passed (blocking): CONDITION_OCCURRENCE has the 16 official columns
+- passed (blocking): CONDITION_OCCURRENCE primary keys are unique
+- passed (blocking): CONDITION_OCCURRENCE required fields are present
+- passed (blocking): CONDITION_OCCURRENCE person_id exists in PERSON
+- passed (blocking): CONDITION_OCCURRENCE visit_occurrence_id exists in VISIT_OCCURRENCE
+- passed (blocking): Diagnosis person matches the visit person
+- passed (blocking): Diagnosis date is inside the derived visit dates
+- passed (blocking): Source diagnosis codes are preserved
+- passed (blocking): Source diagnosis dates are preserved
+- passed (blocking): Source diagnosis datetimes are preserved
+- passed (blocking): Non-zero condition concepts are current standard Condition concepts
+- passed (blocking): Each mapped row has a current Maps to or is itself the standard concept
+- passed (blocking): condition_source_concept_id matches the source code
+- passed (blocking): The ETL does not repeat a source row and target
+- passed (blocking): Official Condition targets are all present in CONDITION_OCCURRENCE
+- passed (blocking): Every original diagnosis row is in the lineage
+- passed (blocking): condition_type_concept_id is 0
+- passed (blocking): condition_status_concept_id, end date, and end datetime are null
+- passed (blocking): Lineage source keys match the diagnosis files
+- passed (blocking): Lineage physical rows and distinct source records
+- passed (blocking): Every CONDITION_OCCURRENCE row is referenced by the lineage
+- passed (blocking): Every lineage condition_occurrence_id exists in CONDITION_OCCURRENCE
+- passed (blocking): Loaded rows preserve patient, episode, terminology, code, date, time, and P/S
+- passed (blocking): Source concept vocabulary matches the original terminology
+- passed (blocking): Lineage target concept matches the CONDITION_OCCURRENCE concept
+- passed (blocking): Loaded concepts match the official Athena Condition targets
+- passed (regression): Current dataset has 13415 Original diagnosis records
+- passed (regression): Current dataset has 10580 CONDITION_OCCURRENCE records
+- passed (regression): Current dataset has 10287 Original rows represented
+- passed (regression): Current dataset has 93 Output rows with condition_concept_id 0
+- passed (regression): Current dataset has 10487 Mapped Condition rows
+- passed (regression): Current dataset has 3128 Original rows outside CONDITION_OCCURRENCE
+- passed (regression): Current dataset has 2 Original rows with code not found
+- passed (regression): Current dataset has 35 Hospital 2 possible duplicate groups
+- passed (blocking): MEASUREMENT has the 23 official columns
+- passed (blocking): MEASUREMENT primary keys are unique
+- passed (blocking): Official OMOP required MEASUREMENT fields are present
+- passed (blocking): Project-required MEASUREMENT fields are present
+- passed (blocking): Every laboratory source row has one lineage row
+- passed (blocking): Lineage and MEASUREMENT identifiers match in both directions
+- passed (blocking): MEASUREMENT person_id exists in PERSON
+- passed (blocking): MEASUREMENT visit_occurrence_id exists in VISIT_OCCURRENCE
+- passed (blocking): Measurement person matches the visit person
+- passed (blocking): Official person, visit, hospital, source file, and source row match the laboratory row
+- passed (blocking): Measurement date falls within the derived visit dates
+- passed (blocking): Lineage concept ids match the official MEASUREMENT row
+- passed (blocking): Lineage mapping status matches the final dictionary
+- passed (blocking): Optional MEASUREMENT fields that must stay empty are empty
+- passed (blocking): Every used mapping has an approved final review status
+- passed (blocking): Original laboratory codes are preserved
+- passed (blocking): Numeric results match the source or one approved conversion of that source
+- passed (blocking): Original laboratory dates and times are preserved
+- passed (blocking): Original unit text is preserved and unit concepts follow the approved rule
+- passed (blocking): Reference range boundaries follow the source text or the same approved factor
+- passed (blocking): Exactly 89 hematocrit rows use the approved percent conversion
+- passed (blocking): Exactly 85 MCHC rows use the approved g/dL conversion
+- passed (blocking): Exactly 174 measurements are converted
+- passed (blocking): The other 12044 measurement rows are not converted
+- passed (blocking): Identifiers and unconverted values match the pre-normalization MEASUREMENT file
+- passed (blocking): Measurement concepts follow the explicit dictionary
+- passed (blocking): No source description, request, flag, or provenance was invented
+- passed (blocking): Non-zero measurement concepts are current standard Measurement concepts
+- passed (blocking): Non-zero unit concepts are current standard Unit concepts
+- passed (blocking): Local laboratory codes keep source concept 0
+- passed (blocking): Dictionary metadata matches the approved Athena package and evaluation date
+- passed (regression): Current dataset has 12218 MEASUREMENT rows
+- passed (regression): Current dataset has 4292 measurements for Hospital 1
+- passed (regression): Current dataset has 4050 measurements for Hospital 2
+- passed (regression): Current dataset has 3876 measurements for Hospital 3
+- passed (regression): Current dataset has 4050 Hospital 2 rows with a standard Measurement concept
+- passed (regression): Current dataset has 4019 populated reference ranges
+- passed (regression): Current dataset has 370 missing units
+- passed (regression): Current dataset has 12 exact duplicate measurement rows
+- passed (regression): Current dataset has 6 exact duplicate groups
+- passed (regression): Current dataset has 1897 measurements after recorded death
+- passed (blocking): Hospital 1 mapped rows are the rows of the approved dictionary codes
+- passed (blocking): Hospital 3 has no standard measurement concept
+- passed (blocking): DRUG_EXPOSURE has the 23 official columns
+- passed (blocking): DRUG_EXPOSURE primary keys are unique
+- passed (blocking): Official required DRUG_EXPOSURE fields are present
+- passed (blocking): drug_type_concept_id is 0
+- passed (blocking): Quantity, dose, days_supply, refills, lot, provider, and stop reason stay empty
+- passed (blocking): Every medication source row is represented
+- passed (blocking): Lineage and DRUG_EXPOSURE identifiers match in both directions
+- passed (blocking): DRUG_EXPOSURE person_id exists in PERSON
+- passed (blocking): DRUG_EXPOSURE visit_occurrence_id exists in VISIT_OCCURRENCE
+- passed (blocking): Prescription identity and visit window are preserved
+- passed (blocking): Original dates, clocks, and midnight values are preserved
+- passed (blocking): Official concepts match the lineage and the dictionary
+- passed (blocking): Routes agree with the route dictionary
+- passed (blocking): Lineage original fields agree with the source
+- passed (blocking): Frequency text is preserved and Hospital 3 sig stays empty
+- passed (blocking): Combination targets are present once and no unexpected target was added
+- passed (blocking): Each exposure ID appears once in the lineage
+- passed (blocking): The ETL did not duplicate a source row and target
+- passed (regression): Medication source rows
+- passed (regression): Hospital 1 medication rows
+- passed (regression): Hospital 2 medication rows
+- passed (regression): Hospital 3 medication rows
+- passed (regression): Possible duplicate medication groups
+- passed (regression): Possible duplicate medication rows
+- passed (regression): Repeated prescription identifiers
+- passed (regression): Prescription end dates beyond the derived visit
+- passed (blocking): Controlled drug failure checks passed
+- passed (blocking): Athena package SHA-256 matches the documented package
+- passed (blocking): PERSON.csv.tmp exports nulls as empty fields
+- passed (blocking): DEATH.csv.tmp exports nulls as empty fields
+- passed (blocking): VISIT_OCCURRENCE.csv.tmp exports nulls as empty fields
+- passed (blocking): CONDITION_OCCURRENCE.csv.tmp exports nulls as empty fields
+- passed (blocking): diagnosis_lineage.csv.tmp exports nulls as empty fields
+- passed (blocking): MEASUREMENT.csv.tmp exports nulls as empty fields
+- passed (blocking): measurement_lineage.csv.tmp exports nulls as empty fields
+- passed (blocking): DRUG_EXPOSURE.csv.tmp exports nulls as empty fields
+- passed (blocking): drug_lineage.csv.tmp exports nulls as empty fields
+- passed (blocking): data_quality_issues.csv.tmp exports nulls as empty fields
+- passed (blocking): PERSON.csv keeps the approved content
+- passed (blocking): DEATH.csv keeps the approved content
+- passed (blocking): VISIT_OCCURRENCE.csv keeps the approved content
+
+## Unit normalization
+
+The ETL applied the two approved rules in `laboratory_unit_conversion.csv`. Hematocrit concept 3009542 changed 89 rows from L/L to percent. MCHC concept 3003338 changed 85 rows from g/L to g/dL. The other 12,044 measurement rows and the other five clinical tables kept their previous content. PERSON, DEATH, and VISIT_OCCURRENCE matched their approved file bytes. CONDITION_OCCURRENCE and DRUG_EXPOSURE kept the hashes recorded before this run. PostgreSQL was updated in one transaction for those 174 rows only, and `validate_database.py` then matched the database to the exported CSVs. The pre-normalization copies remain in `documentation/preservation/pre_unit_normalization`.

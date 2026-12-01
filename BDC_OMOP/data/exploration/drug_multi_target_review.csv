@@ -1,0 +1,49 @@
+hospital,code,rows,multi_label,target_concept_id,vocabulary_id,concept_class_id,concept_name
+Hospital 1,A10BD07,1,possible_combination_ingredients,1580747,RxNorm,Ingredient,sitagliptin
+Hospital 1,A10BD07,1,possible_combination_ingredients,1503297,RxNorm,Ingredient,metformin
+Hospital 1,C09DX04,3,possible_combination_ingredients,1308842,RxNorm,Ingredient,valsartan
+Hospital 1,C09DX04,3,possible_combination_ingredients,46275719,RxNorm,Ingredient,sacubitril
+Hospital 1,J05AR03,2,possible_combination_ingredients,1703069,RxNorm,Ingredient,emtricitabine
+Hospital 1,J05AR03,2,possible_combination_ingredients,1710281,RxNorm,Ingredient,tenofovir disoproxil
+Hospital 1,J05AR10,38,possible_combination_ingredients,1748921,RxNorm,Ingredient,ritonavir
+Hospital 1,J05AR10,38,possible_combination_ingredients,1738170,RxNorm,Ingredient,lopinavir
+Hospital 1,N02AJ13,1,possible_combination_ingredients,1103314,RxNorm,Ingredient,tramadol
+Hospital 1,N02AJ13,1,possible_combination_ingredients,1125315,RxNorm,Ingredient,acetaminophen
+Hospital 1,N02AX52,3,possible_combination_ingredients,1103314,RxNorm,Ingredient,tramadol
+Hospital 1,N02AX52,3,possible_combination_ingredients,1125315,RxNorm,Ingredient,acetaminophen
+Hospital 1,R03AK06,2,possible_combination_ingredients,1137529,RxNorm,Ingredient,salmeterol
+Hospital 1,R03AK06,2,possible_combination_ingredients,1149380,RxNorm,Ingredient,fluticasone
+Hospital 1,R03AK07,14,possible_combination_ingredients,1196677,RxNorm,Ingredient,formoterol
+Hospital 1,R03AK07,14,possible_combination_ingredients,939259,RxNorm,Ingredient,budesonide
+Hospital 1,R03AK08,2,possible_combination_ingredients,1115572,RxNorm,Ingredient,beclomethasone
+Hospital 1,R03AK08,2,possible_combination_ingredients,1196677,RxNorm,Ingredient,formoterol
+Hospital 1,R03AL02,16,possible_combination_ingredients,1112921,RxNorm,Ingredient,ipratropium
+Hospital 1,R03AL02,16,possible_combination_ingredients,1154343,RxNorm,Ingredient,albuterol
+Hospital 1,R03AL06,2,possible_combination_ingredients,45775116,RxNorm,Ingredient,olodaterol
+Hospital 1,R03AL06,2,possible_combination_ingredients,1106776,RxNorm,Ingredient,tiotropium
+Hospital 2,A10BD08,1,possible_combination_ingredients,19122137,RxNorm,Ingredient,vildagliptin
+Hospital 2,A10BD08,1,possible_combination_ingredients,1503297,RxNorm,Ingredient,metformin
+Hospital 2,A10BD13,1,possible_combination_ingredients,1503297,RxNorm,Ingredient,metformin
+Hospital 2,A10BD13,1,possible_combination_ingredients,43013884,RxNorm,Ingredient,alogliptin
+Hospital 2,C09DX04,3,possible_combination_ingredients,1308842,RxNorm,Ingredient,valsartan
+Hospital 2,C09DX04,3,possible_combination_ingredients,46275719,RxNorm,Ingredient,sacubitril
+Hospital 2,G04CA52,1,possible_combination_ingredients,924566,RxNorm,Ingredient,tamsulosin
+Hospital 2,G04CA52,1,possible_combination_ingredients,989482,RxNorm,Ingredient,dutasteride
+Hospital 2,G04CA53,1,possible_combination_ingredients,916005,RxNorm,Ingredient,solifenacin
+Hospital 2,G04CA53,1,possible_combination_ingredients,924566,RxNorm,Ingredient,tamsulosin
+Hospital 2,J01EE01,3,possible_combination_ingredients,1705674,RxNorm,Ingredient,trimethoprim
+Hospital 2,J01EE01,3,possible_combination_ingredients,1836430,RxNorm,Ingredient,sulfamethoxazole
+Hospital 2,J05AR10,52,possible_combination_ingredients,1748921,RxNorm,Ingredient,ritonavir
+Hospital 2,J05AR10,52,possible_combination_ingredients,1738170,RxNorm,Ingredient,lopinavir
+Hospital 2,J05AR14,1,possible_combination_ingredients,1756831,RxNorm,Ingredient,darunavir
+Hospital 2,J05AR14,1,possible_combination_ingredients,42874220,RxNorm,Ingredient,cobicistat
+Hospital 2,N02AX52,1,possible_combination_ingredients,1103314,RxNorm,Ingredient,tramadol
+Hospital 2,N02AX52,1,possible_combination_ingredients,1125315,RxNorm,Ingredient,acetaminophen
+Hospital 2,R03AK07,7,possible_combination_ingredients,1196677,RxNorm,Ingredient,formoterol
+Hospital 2,R03AK07,7,possible_combination_ingredients,939259,RxNorm,Ingredient,budesonide
+Hospital 2,R03AK10,1,possible_combination_ingredients,1149380,RxNorm,Ingredient,fluticasone
+Hospital 2,R03AK10,1,possible_combination_ingredients,43532539,RxNorm,Ingredient,vilanterol
+Hospital 2,R03AL02,10,possible_combination_ingredients,1112921,RxNorm,Ingredient,ipratropium
+Hospital 2,R03AL02,10,possible_combination_ingredients,1154343,RxNorm,Ingredient,albuterol
+Hospital 2,V03AE04,1,possible_combination_ingredients,908464,RxNorm,Ingredient,magnesium carbonate
+Hospital 2,V03AE04,1,possible_combination_ingredients,951469,RxNorm,Ingredient,calcium acetate

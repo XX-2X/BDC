@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+~$*
+
+# Credentials and local secrets
+*.pgpass
+credentials.json
+secrets/
+
+# Athena vocabulary archives (too large for GitHub; rebuild from Athena download)
+BDC_OMOP/data/vocabulary/*.zip
+BDC_OMOP/data/vocabulary/previous/*.zip
+
+# Local temp / scratch
+*.tmp
+*.log
+!BDC_OMOP/documentation/dqd/**/*.log

@@ -1,0 +1,69 @@
+DBMS:
+postgresql
+
+Error:
+org.postgresql.util.PSQLException: ERROR: no existe la relación «results.cohort»
+  Position: 387
+
+SQL:
+/*********
+FIELD_CDM_DATATYPE
+In some SQL dialects, check that integer fields only contain digits.
+In others, check that integer fields are numeric and contain no decimal points
+Parameters used in this template:
+schema = results
+cdmTableName = COHORT
+cdmFieldName = SUBJECT_ID
+**********/
+SELECT 
+	num_violated_rows, 
+	CASE 
+		WHEN denominator.num_rows = 0 THEN 0 
+		ELSE 1.0*num_violated_rows/denominator.num_rows 
+	END AS pct_violated_rows, 
+	denominator.num_rows AS num_denominator_rows
+FROM
+(
+	SELECT 
+		COUNT(violated_rows.violating_field) AS num_violated_rows
+	FROM
+	(
+		/*violatedRowsBegin*/
+		SELECT 
+			'COHORT.SUBJECT_ID' AS violating_field, 
+			cdmTable.* 
+		FROM results.COHORT cdmTable
+		WHERE 
+			(CASE WHEN (CAST(cdmTable.SUBJECT_ID AS VARCHAR) ~ '^[\-\+]?([0-9]+\.?[0-9]*|\.[0-9]+)$') THEN 1 ELSE 0 END = 0 
+			OR (CASE WHEN (CAST(cdmTable.SUBJECT_ID AS VARCHAR) ~ '^[\-\+]?([0-9]+\.?[0-9]*|\.[0-9]+)$') THEN 1 ELSE 0 END = 1 
+				AND STRPOS(CAST(ABS(cdmTable.SUBJECT_ID) AS varchar),'.') != 0))
+			AND cdmTable.SUBJECT_ID IS NOT NULL
+		/*violatedRowsEnd*/
+	) violated_rows
+) violated_row_count,
+( 
+	SELECT 
+		COUNT(*) AS num_rows
+	FROM results.COHORT
+) denominator
+;
+
+
+R version:
+R version 4.6.1 (2026-06-24 ucrt)
+
+Platform:
+x86_64-w64-mingw32
+
+Attached base packages:
+- stats
+- graphics
+- grDevices
+- utils
+- datasets
+- methods
+- base
+
+Other attached packages:
+- DataQualityDashboard (2.9.1)
+- DatabaseConnector (8.0.0)

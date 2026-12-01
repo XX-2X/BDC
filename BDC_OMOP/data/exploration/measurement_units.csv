@@ -1,0 +1,73 @@
+hospital,unit_text,row_count,ucum_match,candidate_ucum,concept_id,standard_concept,validity,evidence,confidence
+Hospital 1,,143,missing,,,,,no unit text,unresolved
+Hospital 1,%,839,exact,%,8554,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,1012/L,5,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*12/L concept_id 8734 standard=S domain=Unit,candidate_unresolved
+Hospital 1,109/L,37,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*9/L concept_id 9444 standard=S domain=Unit,candidate_unresolved
+Hospital 1,10^12/L,113,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*12/L concept_id 8734 standard=S domain=Unit,candidate_unresolved
+Hospital 1,10^9/L,789,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*9/L concept_id 9444 standard=S domain=Unit,candidate_unresolved
+Hospital 1,L/L,90,exact,L/L,44777604,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,U/L,393,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: [iU]/L concept_id 8923 standard=S domain=Unit,candidate_unresolved
+Hospital 1,fl,212,case_differs,fL,8583,S,current,"Only the letter case differs. UCUM is case-sensitive, so this is not used as a map.",case_variant_not_used
+Hospital 1,g/L,288,exact,g/L,8636,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,g/dl,4,case_differs,g/dL,8713,S,current,"Only the letter case differs. UCUM is case-sensitive, so this is not used as a map.",case_variant_not_used
+Hospital 1,mEq/L,164,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 1,"mL/min/1,73m2",15,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 1,mg/dL,602,exact,mg/dL,8840,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,"ml/min/1,73m2",37,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 1,mmHg,50,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: mm[Hg] concept_id 8876 standard=S domain=Unit,candidate_unresolved
+Hospital 1,mmol/L,149,exact,mmol/L,8753,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,ng/L,13,exact,ng/L,8725,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,ng/mL,132,exact,ng/mL,8842,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,pg,88,exact,pg,8564,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,pg/mL,5,exact,pg/mL,8845,S,current,The source text is the UCUM concept_code.,exact
+Hospital 1,seg,124,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: s concept_id 8555 standard=S domain=Unit,candidate_unresolved
+Hospital 2,,104,missing,,,,,no unit text,unresolved
+Hospital 2,%,808,exact,%,8554,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,1012/L,2,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*12/L concept_id 8734 standard=S domain=Unit,candidate_unresolved
+Hospital 2,109/L,14,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*9/L concept_id 9444 standard=S domain=Unit,candidate_unresolved
+Hospital 2,10^12/L,116,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*12/L concept_id 8734 standard=S domain=Unit,candidate_unresolved
+Hospital 2,10^9/L,813,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*9/L concept_id 9444 standard=S domain=Unit,candidate_unresolved
+Hospital 2,L/L,89,exact,L/L,44777604,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,U/L,365,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: [iU]/L concept_id 8923 standard=S domain=Unit,candidate_unresolved
+Hospital 2,fl,206,case_differs,fL,8583,S,current,"Only the letter case differs. UCUM is case-sensitive, so this is not used as a map.",case_variant_not_used
+Hospital 2,g/L,262,exact,g/L,8636,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,g/dl,1,case_differs,g/dL,8713,S,current,"Only the letter case differs. UCUM is case-sensitive, so this is not used as a map.",case_variant_not_used
+Hospital 2,mEq/L,160,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 2,"mL/min/1,73m2",9,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 2,mOsm/kg,1,case_differs,mosm/kg,8862,S,current,"Only the letter case differs. UCUM is case-sensitive, so this is not used as a map.",case_variant_not_used
+Hospital 2,mg/dL,550,exact,mg/dL,8840,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,"ml/min/1,73m2",38,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 2,mmHg,55,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: mm[Hg] concept_id 8876 standard=S domain=Unit,candidate_unresolved
+Hospital 2,mmol/L,141,exact,mmol/L,8753,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,ng/L,14,exact,ng/L,8725,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,ng/mL,124,exact,ng/mL,8842,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,pg,89,exact,pg,8564,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,pg/mL,1,exact,pg/mL,8845,S,current,The source text is the UCUM concept_code.,exact
+Hospital 2,seg,88,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: s concept_id 8555 standard=S domain=Unit,candidate_unresolved
+Hospital 3,,123,missing,,,,,no unit text,unresolved
+Hospital 3,%,817,exact,%,8554,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,*,2,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 3,1012/L,4,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*12/L concept_id 8734 standard=S domain=Unit,candidate_unresolved
+Hospital 3,109/L,21,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*9/L concept_id 9444 standard=S domain=Unit,candidate_unresolved
+Hospital 3,10^12/L,107,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*12/L concept_id 8734 standard=S domain=Unit,candidate_unresolved
+Hospital 3,10^9/L,770,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: 10*9/L concept_id 9444 standard=S domain=Unit,candidate_unresolved
+Hospital 3,Cèls/µL,3,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 3,L/L,84,exact,L/L,44777604,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,U/L,319,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: [iU]/L concept_id 8923 standard=S domain=Unit,candidate_unresolved
+Hospital 3,fl,190,case_differs,fL,8583,S,current,"Only the letter case differs. UCUM is case-sensitive, so this is not used as a map.",case_variant_not_used
+Hospital 3,g/L,229,exact,g/L,8636,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,g/dl,6,case_differs,g/dL,8713,S,current,"Only the letter case differs. UCUM is case-sensitive, so this is not used as a map.",case_variant_not_used
+Hospital 3,g/mL,7,exact,g/mL,9514,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,mEq/L,138,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 3,"mL/min/1,73m2",15,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 3,mOsm/kg,1,case_differs,mosm/kg,8862,S,current,"Only the letter case differs. UCUM is case-sensitive, so this is not used as a map.",case_variant_not_used
+Hospital 3,mg/dL,481,exact,mg/dL,8840,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,"ml/min/1,73m2",33,not_found,,,,,"No current UCUM concept_code equals this text, and no reviewed candidate was found.",unresolved
+Hospital 3,mm/h,1,exact,mm/h,8752,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,mmHg,53,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: mm[Hg] concept_id 8876 standard=S domain=Unit,candidate_unresolved
+Hospital 3,mmol/L,144,exact,mmol/L,8753,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,ng/L,20,exact,ng/L,8725,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,ng/mL,128,exact,ng/mL,8842,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,pg,79,exact,pg,8564,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,pg/mL,5,exact,pg/mL,8845,S,current,The source text is the UCUM concept_code.,exact
+Hospital 3,seg,96,lookup_not_approved,,,,see evidence,Candidate UCUM text exists in the package and is not approved: s concept_id 8555 standard=S domain=Unit,candidate_unresolved

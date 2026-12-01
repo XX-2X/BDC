@@ -1,0 +1,64 @@
+DBMS:
+postgresql
+
+Error:
+org.postgresql.util.PSQLException: ERROR: no existe la relación «results.cohort»
+  Position: 397
+
+SQL:
+/*********
+MEASURE_VALUE_COMPLETENESS
+Computing number of null values and the proportion to total records per field
+Parameters used in this template:
+schema = results
+cdmTableName = COHORT
+cdmFieldName = COHORT_START_DATE
+**********/
+SELECT 
+	num_violated_rows, 
+	CASE 
+		WHEN denominator.num_rows = 0 THEN 0 
+		ELSE 1.0*num_violated_rows/denominator.num_rows 
+	END AS pct_violated_rows, 
+    denominator.num_rows AS num_denominator_rows
+FROM
+(
+	SELECT 
+		COUNT(violated_rows.violating_field) AS num_violated_rows
+	FROM
+	(
+		/*violatedRowsBegin*/
+		SELECT 
+			'COHORT.COHORT_START_DATE' AS violating_field, 
+			cdmTable.* 
+		FROM results.COHORT cdmTable
+		WHERE cdmTable.COHORT_START_DATE IS NULL
+		/*violatedRowsEnd*/
+	) violated_rows
+) violated_row_count,
+( 
+	SELECT 
+		COUNT(*) AS num_rows
+	FROM results.COHORT cdmTable
+) denominator
+;
+
+
+R version:
+R version 4.6.1 (2026-06-24 ucrt)
+
+Platform:
+x86_64-w64-mingw32
+
+Attached base packages:
+- stats
+- graphics
+- grDevices
+- utils
+- datasets
+- methods
+- base
+
+Other attached packages:
+- DataQualityDashboard (2.9.1)
+- DatabaseConnector (8.0.0)

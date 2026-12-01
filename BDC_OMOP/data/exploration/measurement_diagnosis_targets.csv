@@ -1,0 +1,22 @@
+hospital,target_concept_id,relationship,source_rows,concept_name,vocabulary_id,concept_code,standard_concept,domain_id
+Hospital 1,37174816,Maps to,1,Finding of blood substance level,SNOMED,1217344005,S,Measurement
+Hospital 2,4012918,Maps to,1,Lactate dehydrogenase measurement,SNOMED,11274001,S,Measurement
+Hospital 1,4046263,Maps to,2,Enzyme measurement,SNOMED,122444009,S,Measurement
+Hospital 2,4046263,Maps to,1,Enzyme measurement,SNOMED,122444009,S,Measurement
+Hospital 3,4046263,Maps to,1,Enzyme measurement,SNOMED,122444009,S,Measurement
+Hospital 3,40480893,Maps to,1,Nonspecific tuberculin test reaction,SNOMED,441846005,S,Measurement
+Hospital 1,4098519,Maps to,1,LDH blood measurement,SNOMED,250644007,S,Measurement
+Hospital 2,4098519,Maps to,1,LDH blood measurement,SNOMED,250644007,S,Measurement
+Hospital 1,4155237,Maps to,7,Measurement of liver enzyme,SNOMED,269856004,S,Measurement
+Hospital 2,4155237,Maps to,9,Measurement of liver enzyme,SNOMED,269856004,S,Measurement
+Hospital 3,4155237,Maps to,11,Measurement of liver enzyme,SNOMED,269856004,S,Measurement
+Hospital 3,4166144,Maps to,1,Mineral level in blood outside reference range,SNOMED,274866006,S,Measurement
+Hospital 1,4306267,Maps to,5,Coag./bleeding tests abnormal,SNOMED,165563002,S,Measurement
+Hospital 2,4306267,Maps to,2,Coag./bleeding tests abnormal,SNOMED,165563002,S,Measurement
+Hospital 3,4306267,Maps to,6,Coag./bleeding tests abnormal,SNOMED,165563002,S,Measurement
+Hospital 1,436230,Maps to,15,Blood chemistry outside reference range,SNOMED,166318006,S,Measurement
+Hospital 3,436230,Maps to,9,Blood chemistry outside reference range,SNOMED,166318006,S,Measurement
+Hospital 1,436238,Maps to,3,Elevated level of transaminase and lactic acid dehydrogenase,SNOMED,274774002,S,Measurement
+Hospital 2,436238,Maps to,3,Elevated level of transaminase and lactic acid dehydrogenase,SNOMED,274774002,S,Measurement
+Hospital 3,436238,Maps to,6,Elevated level of transaminase and lactic acid dehydrogenase,SNOMED,274774002,S,Measurement
+Hospital 1,438557,Maps to,1,Glucose level outside reference range,SNOMED,102660008,S,Measurement

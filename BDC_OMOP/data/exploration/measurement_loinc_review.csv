@@ -1,0 +1,98 @@
+loinc,row_count,disposition,measurement_target_count,target_concept_ids,target_names,description_status_counts
+10839-9,14,SINGLE_MEASUREMENT_TARGET,1,3021337,Troponin I.cardiac [Mass/volume] in Serum or Plasma,compatible 14
+11273-0,118,SINGLE_MEASUREMENT_TARGET,1,3023451,Erythrocytes [Morphology] in Blood by Automated count,compatible 118
+11559-2,8,SINGLE_MEASUREMENT_TARGET,1,3014646,Fractional oxyhemoglobin in Blood,compatible 8
+14627-4,7,SINGLE_MEASUREMENT_TARGET,1,3027273,Bicarbonate [Moles/volume] in Venous blood,compatible 7
+14630-8,5,SINGLE_MEASUREMENT_TARGET,1,3007242,Bilirubin.indirect [Moles/volume] in Serum or Plasma,compatible 5
+15152-2,53,SINGLE_MEASUREMENT_TARGET,1,3019676,Bilirubin.conjugated [Mass/volume] in Serum or Plasma,compatible 53
+16412-9,72,SINGLE_MEASUREMENT_TARGET,1,3005435,Aspartate aminotransferase [Enzymatic activity/volume] in Red Blood Cells,compatible 72
+1783-0,72,SINGLE_MEASUREMENT_TARGET,1,3001110,Alkaline phosphatase [Enzymatic activity/volume] in Blood,compatible 72
+19230-2,17,SINGLE_MEASUREMENT_TARGET,1,3014218,Bicarbonate [Moles/volume] standard in Arterial blood,compatible 17
+19232-8,4,SINGLE_MEASUREMENT_TARGET,1,3007628,Bicarbonate [Moles/volume] standard in Venous blood,compatible 4
+1925-7,19,SINGLE_MEASUREMENT_TARGET,1,3003396,Base excess in Arterial blood by calculation,compatible 19
+1927-3,8,SINGLE_MEASUREMENT_TARGET,1,3002032,Base excess in Venous blood by calculation,compatible 8
+1960-4,19,SINGLE_MEASUREMENT_TARGET,1,3008152,Bicarbonate [Moles/volume] in Arterial blood,compatible 19
+1968-7,7,SINGLE_MEASUREMENT_TARGET,1,3027597,Bilirubin.direct [Mass/volume] in Serum or Plasma,compatible 7
+1988-5,66,SINGLE_MEASUREMENT_TARGET,1,3020460,C reactive protein [Mass/volume] in Serum or Plasma,compatible 66
+1994-3,12,SINGLE_MEASUREMENT_TARGET,1,3021119,Calcium.ionized [Moles/volume] in Blood,compatible 12
+2019-8,19,SINGLE_MEASUREMENT_TARGET,1,3027946,Carbon dioxide [Partial pressure] in Arterial blood,compatible 19
+2021-4,9,SINGLE_MEASUREMENT_TARGET,1,3021447,Carbon dioxide [Partial pressure] in Venous blood,compatible 9
+2026-3,21,SINGLE_MEASUREMENT_TARGET,1,3009609,"Carbon dioxide, total [Moles/volume] in Arterial blood",compatible 21
+2027-1,8,SINGLE_MEASUREMENT_TARGET,1,3010140,"Carbon dioxide, total [Moles/volume] in Venous blood",compatible 8
+2030-5,4,SINGLE_MEASUREMENT_TARGET,1,3028653,Carboxyhemoglobin/Hemoglobin.total in Arterial blood,compatible 4
+20564-1,15,SINGLE_MEASUREMENT_TARGET,1,3013502,Oxygen saturation in Blood,compatible 15
+20570-8,89,SINGLE_MEASUREMENT_TARGET,1,3009542,Hematocrit [Volume Fraction] of Blood by calculation,compatible 89
+2069-3,2,SINGLE_MEASUREMENT_TARGET,1,3018572,Chloride [Moles/volume] in Blood,compatible 2
+2085-9,1,SINGLE_MEASUREMENT_TARGET,1,3007070,Cholesterol in HDL [Mass/volume] in Serum or Plasma,compatible 1
+21197-9,5,SINGLE_MEASUREMENT_TARGET,1,3037598,Cholesterol esters/Cholesterol.total in Serum or Plasma,compatible 5
+21377-7,73,SINGLE_MEASUREMENT_TARGET,1,3006916,Magnesium [Mass/volume] in Blood,compatible 73
+2324-2,73,SINGLE_MEASUREMENT_TARGET,1,3026910,Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma,compatible 73
+24373-3,48,SINGLE_MEASUREMENT_TARGET,1,3011961,Ferritin [Mass/volume] in Blood,compatible 48
+2532-0,64,SINGLE_MEASUREMENT_TARGET,1,3016436,Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma,compatible 64
+2615-3,1,SINGLE_MEASUREMENT_TARGET,1,3006217,Methemoglobin/Hemoglobin.total in Arterial blood,compatible 1
+26444-0,90,SINGLE_MEASUREMENT_TARGET,1,3006315,Basophils [#/volume] in Blood,compatible 90
+26449-9,94,SINGLE_MEASUREMENT_TARGET,1,3013115,Eosinophils [#/volume] in Blood,compatible 94
+26450-7,100,SINGLE_MEASUREMENT_TARGET,1,3006504,Eosinophils/Leukocytes in Blood,compatible 100
+26462-2,87,SINGLE_MEASUREMENT_TARGET,1,3023993,Large unstained cells [#/volume] in Blood,compatible 87
+26463-0,90,SINGLE_MEASUREMENT_TARGET,1,3010224,Large unstained cells/Leukocytes in Blood,compatible 90
+26474-7,107,SINGLE_MEASUREMENT_TARGET,1,3019198,Lymphocytes [#/volume] in Blood,compatible 107
+26478-8,108,SINGLE_MEASUREMENT_TARGET,1,3002030,Lymphocytes/Leukocytes in Blood,compatible 108
+26484-6,105,SINGLE_MEASUREMENT_TARGET,1,3001604,Monocytes [#/volume] in Blood,compatible 105
+26485-3,99,SINGLE_MEASUREMENT_TARGET,1,3019069,Monocytes/Leukocytes in Blood,compatible 99
+26499-4,111,SINGLE_MEASUREMENT_TARGET,1,3017732,Neutrophils [#/volume] in Blood,compatible 111
+26505-8,7,SINGLE_MEASUREMENT_TARGET,1,3017354,Segmented neutrophils/Leukocytes in Blood,compatible 7
+26511-6,112,SINGLE_MEASUREMENT_TARGET,1,3018010,Neutrophils/Leukocytes in Blood,compatible 112
+2695-5,1,SINGLE_MEASUREMENT_TARGET,1,3026782,Osmolality of Urine,compatible 1
+2703-7,19,SINGLE_MEASUREMENT_TARGET,1,3027801,Oxygen [Partial pressure] in Arterial blood,compatible 19
+2705-2,8,SINGLE_MEASUREMENT_TARGET,1,3024354,Oxygen [Partial pressure] in Venous blood,compatible 8
+2708-6,1,SINGLE_MEASUREMENT_TARGET,1,3016502,Oxygen saturation in Arterial blood,compatible 1
+2711-0,4,SINGLE_MEASUREMENT_TARGET,1,3024928,Oxygen saturation in Venous blood,compatible 4
+2744-1,19,SINGLE_MEASUREMENT_TARGET,1,3019977,pH of Arterial blood,compatible 19
+2746-6,9,SINGLE_MEASUREMENT_TARGET,1,3012544,pH of Venous blood,compatible 9
+2774-8,4,SINGLE_MEASUREMENT_TARGET,1,3024232,Phosphate [Mass/volume] in Blood,compatible 4
+28540-3,85,SINGLE_MEASUREMENT_TARGET,1,3003338,MCHC [Entitic Mass/volume] in Red Blood Cells,compatible 85
+28542-9,117,SINGLE_MEASUREMENT_TARGET,1,3001123,Platelet [Entitic mean volume] in Blood,compatible 117
+2885-2,71,SINGLE_MEASUREMENT_TARGET,1,3020630,Protein [Mass/volume] in Serum or Plasma,compatible 71
+2947-0,79,SINGLE_MEASUREMENT_TARGET,1,3000285,Sodium [Moles/volume] in Blood,compatible 79
+30180-4,96,SINGLE_MEASUREMENT_TARGET,1,3022096,Basophils/Leukocytes in Blood,compatible 96
+30242-2,1,SINGLE_MEASUREMENT_TARGET,1,3035561,Lactate [Mass/volume] in Arterial blood,compatible 1
+30313-1,1,SINGLE_MEASUREMENT_TARGET,1,3002173,Hemoglobin [Mass/volume] in Arterial blood,compatible 1
+30385-9,89,SINGLE_MEASUREMENT_TARGET,1,3002385,Erythrocyte [DistWidth] in Blood,uncertain 89
+3040-3,5,SINGLE_MEASUREMENT_TARGET,1,3004905,Lipase [Enzymatic activity/volume] in Serum or Plasma,compatible 5
+30428-7,89,SINGLE_MEASUREMENT_TARGET,1,3024731,MCV [Entitic mean volume] in Red Blood Cells,compatible 89
+3043-7,5,SINGLE_MEASUREMENT_TARGET,1,3022038,Triglyceride [Mass/volume] in Blood,compatible 5
+30451-9,7,SINGLE_MEASUREMENT_TARGET,1,3015586,Segmented neutrophils [#/volume] in Blood,compatible 7
+3084-1,1,SINGLE_MEASUREMENT_TARGET,1,3037556,Urate [Mass/volume] in Serum or Plasma,compatible 1
+32354-3,1,SINGLE_MEASUREMENT_TARGET,1,3023230,Hematocrit [Volume Fraction] of Arterial blood by calculation,compatible 1
+32713-0,1,SINGLE_MEASUREMENT_TARGET,1,3043409,Potassium [Moles/volume] in Arterial blood,compatible 1
+32717-1,1,SINGLE_MEASUREMENT_TARGET,1,3043706,Sodium [Moles/volume] in Arterial blood,compatible 1
+33763-4,1,SINGLE_MEASUREMENT_TARGET,1,3029435,Natriuretic peptide.B prohormone N-Terminal [Moles/volume] in Serum or Plasma,compatible 1
+33959-8,30,SINGLE_MEASUREMENT_TARGET,1,3046279,Procalcitonin [Mass/volume] in Serum or Plasma,compatible 30
+34581-9,8,SINGLE_MEASUREMENT_TARGET,1,3044331,Calcium.ionized [Moles/volume] in Arterial blood,compatible 8
+34714-6,54,SINGLE_MEASUREMENT_TARGET,1,3032080,INR in Blood by Coagulation assay,compatible 54
+38483-4,85,SINGLE_MEASUREMENT_TARGET,1,3051825,Creatinine [Mass/volume] in Blood,compatible 85
+41276-7,1,SINGLE_MEASUREMENT_TARGET,1,3039000,Anion gap in Blood by calculation,compatible 1
+41645-3,9,SINGLE_MEASUREMENT_TARGET,1,3033705,Calcium.ionized [Moles/volume] in Venous blood,compatible 9
+41650-3,6,SINGLE_MEASUREMENT_TARGET,1,3031248,Chloride [Moles/volume] in Arterial blood,compatible 6
+41651-1,84,SINGLE_MEASUREMENT_TARGET,1,3031266,Glucose [Mass/volume] in Arterial blood,compatible 84
+42719-5,76,SINGLE_MEASUREMENT_TARGET,1,3028833,Bilirubin.total [Mass/volume] in Blood,compatible 76
+46423-0,7,SINGLE_MEASUREMENT_TARGET,1,3050032,Hemoglobin distribution width [Mass/volume] in Blood,compatible 7
+49551-5,3,SINGLE_MEASUREMENT_TARGET,1,3033236,Creatine kinase.MB [Mass/volume] in Blood,compatible 3
+49765-1,74,SINGLE_MEASUREMENT_TARGET,1,3032503,Calcium [Mass/volume] in Blood,compatible 74
+52767-1,44,SINGLE_MEASUREMENT_TARGET,1,3041944,Activated partial thromboplastin time (aPTT) in Platelet poor plasma by Coagulation assay -- after addition of protein C activator/Activated partial thromboplastin time (aPTT),compatible 44
+53800-9,117,SINGLE_MEASUREMENT_TARGET,1,3050583,Platelets panel - Blood by Automated count,compatible 117
+5894-1,64,SINGLE_MEASUREMENT_TARGET,1,3033658,Prothrombin time (PT) actual/Normal,compatible 64
+5902-2,56,SINGLE_MEASUREMENT_TARGET,1,3034426,Prothrombin time (PT),compatible 56
+59032-3,4,SINGLE_MEASUREMENT_TARGET,1,40762125,Lactate [Mass/volume] in Blood,compatible 4
+6298-4,79,SINGLE_MEASUREMENT_TARGET,1,3005456,Potassium [Moles/volume] in Blood,compatible 79
+6299-2,6,SINGLE_MEASUREMENT_TARGET,1,3004295,Urea nitrogen [Mass/volume] in Blood,compatible 6
+6690-2,122,SINGLE_MEASUREMENT_TARGET,1,3000905,Leukocytes [#/volume] in Blood by Automated count,compatible 122
+718-7,88,SINGLE_MEASUREMENT_TARGET,1,3000963,Hemoglobin [Mass/volume] in Blood,compatible 88
+76409-2,6,SINGLE_MEASUREMENT_TARGET,1,46235905,Lymphocytes [#] in Body fluid by Manual count,compatible 6
+76625-3,71,SINGLE_MEASUREMENT_TARGET,1,46235106,Alanine aminotransferase [Enzymatic activity/volume] in Blood,compatible 71
+76630-3,5,SINGLE_MEASUREMENT_TARGET,1,46235169,Amylase [Enzymatic activity/volume] in Blood,compatible 5
+77148-5,7,SINGLE_MEASUREMENT_TARGET,1,46236953,"Albumin [Mass/volume] in Serum, Plasma or Blood by Bromocresol purple (BCP) dye binding method",compatible 7
+7799-0,46,SINGLE_MEASUREMENT_TARGET,1,4322628,D-dimer assay,compatible 46
+785-6,89,SINGLE_MEASUREMENT_TARGET,1,3012030,MCH [Entitic mass] by Automated count,compatible 89
+97016-0,4,SINGLE_MEASUREMENT_TARGET,1,1616312,Fibrinogen [Mass/volume] in Blood by calculation,compatible 4
+97952-6,47,SINGLE_MEASUREMENT_TARGET,1,40764999,"Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M",compatible 47

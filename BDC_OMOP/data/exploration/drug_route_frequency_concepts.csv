@@ -1,0 +1,31 @@
+hospital,role,code,rows,found,source_concept_id,source_domain,source_name,standard_count,standard_domains,standard_names
+Hospital 3,frequency,225756002,6,yes,4021636,Meas Value,Every four hours,1,Meas Value,Every four hours
+Hospital 3,frequency,225769003,3,yes,4021821,Meas Value,Once a week,1,Meas Value,Once a week
+Hospital 3,frequency,229797004,531,yes,4041300,Meas Value,Once daily,1,Meas Value,Once daily
+Hospital 3,frequency,229799001,13,yes,4044571,Meas Value,Twice a day,1,Meas Value,Twice a day
+Hospital 3,frequency,261754007,9,yes,4129275,Observation,Continuous infusion,1,Observation,Continuous infusion
+Hospital 3,frequency,307468000,56,yes,4144047,Meas Value,Every six hours,1,Meas Value,Every six hours
+Hospital 3,frequency,307469008,279,yes,4145087,Meas Value,Every eight hours,1,Meas Value,Every eight hours
+Hospital 3,frequency,307470009,115,yes,4141101,Meas Value,Every twelve hours,1,Meas Value,Every twelve hours
+Hospital 3,frequency,307486002,143,yes,4141105,Meas Value,Single event,1,Meas Value,Single event
+Hospital 3,frequency,396125000,363,yes,4244847,Meas Value,Every twenty four hours,1,Meas Value,Every twenty four hours
+Hospital 3,frequency,396131002,8,yes,4245250,Meas Value,Every forty eight hours,1,Meas Value,Every forty eight hours
+Hospital 3,frequency,396142006,41,yes,4288399,Meas Value,"Once a day, at bedtime",1,Meas Value,"Once a day, at bedtime"
+Hospital 3,frequency,396143001,7,yes,4262460,Meas Value,Every seventy two hours,1,Meas Value,Every seventy two hours
+Hospital 3,frequency,396145008,9,yes,4244970,Meas Value,"Three times a day, before meals",1,Meas Value,"Three times a day, before meals"
+Hospital 3,frequency,396146009,43,yes,4262461,Meas Value,"Three times a day, with meals",1,Meas Value,"Three times a day, with meals"
+Hospital 3,frequency,421589008,165,yes,4228259,Meas Value,Twice a day with meals,1,Meas Value,Twice a day with meals
+Hospital 3,frequency,422231003,3,yes,4226257,Meas Value,Twice a day before meals,1,Meas Value,Twice a day before meals
+Hospital 3,frequency,444763000,1,yes,40480707,Meas Value,"Three times a week on Monday, Wednesday and Friday",1,Meas Value,"Three times a week on Monday, Wednesday and Friday"
+Hospital 3,route,127492001,1,yes,4132711,Route,Nasogastric,1,Route,Nasogastric
+Hospital 3,route,14152002,11,yes,4030886,Procedure,Intravenous infusion,1,Procedure,Intravenous infusion
+Hospital 3,route,26643006,844,yes,4132161,Route,Oral,1,Route,Oral
+Hospital 3,route,34206005,284,yes,4142048,Route,Subcutaneous,1,Route,Subcutaneous
+Hospital 3,route,37839007,4,yes,4292110,Route,Sublingual,1,Route,Sublingual
+Hospital 3,route,445141005,27,yes,40482427,Procedure,Administration of medication using nebulizer mask,1,Procedure,Administration of medication using nebulizer mask
+Hospital 3,route,447694001,88,yes,40486069,Route,Respiratory tract,1,Route,Respiratory tract
+Hospital 3,route,45890007,2,yes,4262099,Route,Transdermal,1,Route,Transdermal
+Hospital 3,route,47625008,523,yes,4171047,Route,Intravenous,1,Route,Intravenous
+Hospital 3,route,54471007,6,yes,4181897,Route,Buccal,1,Route,Buccal
+Hospital 3,route,54485002,3,yes,4184451,Route,Ophthalmic,1,Route,Ophthalmic
+Hospital 3,route,78421000,2,yes,4302612,Route,Intramuscular,1,Route,Intramuscular

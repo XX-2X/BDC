@@ -1,0 +1,159 @@
+hospital,field,role,value,rows
+Hospital 1,FrecUso,frequency,DE-0-0,495
+Hospital 1,FrecUso,frequency,C/24H,489
+Hospital 1,FrecUso,frequency,C/8H,445
+Hospital 1,FrecUso,frequency,C/12H,320
+Hospital 1,FrecUso,frequency,UNICA,252
+Hospital 1,FrecUso,frequency,DE-0-CE,231
+Hospital 1,FrecUso,frequency,0-0-CE,188
+Hospital 1,FrecUso,frequency,C/24H(21H),148
+Hospital 1,FrecUso,frequency,CONTINUO,88
+Hospital 1,FrecUso,frequency,C/24H AM,85
+Hospital 1,FrecUso,frequency,C/24H N,85
+Hospital 1,FrecUso,frequency,DE-CO-CE,78
+Hospital 1,FrecUso,frequency,C/6H,47
+Hospital 1,FrecUso,frequency,,42
+Hospital 1,FrecUso,frequency,0-CO-0,27
+Hospital 1,FrecUso,frequency,C/4H,24
+Hospital 1,FrecUso,frequency,C/8H ALT,23
+Hospital 1,FrecUso,frequency,C/6H INH,21
+Hospital 1,FrecUso,frequency,C/24H V,18
+Hospital 1,FrecUso,frequency,9:00,14
+Hospital 1,FrecUso,frequency,C/8H INH,14
+Hospital 1,FrecUso,frequency,23:00,13
+Hospital 1,FrecUso,frequency,C/SEMANA,12
+Hospital 1,FrecUso,frequency,DE-0-0 AC,12
+Hospital 1,FrecUso,frequency,C/12H V,11
+Hospital 1,FrecUso,frequency,DE-CO-0,10
+Hospital 1,FrecUso,frequency,C/48H,8
+Hospital 1,FrecUso,frequency,C/72H,8
+Hospital 1,FrecUso,frequency,"C/12H7,19",7
+Hospital 1,FrecUso,frequency,C/6H I,6
+Hospital 1,FrecUso,frequency,C/6H NEB,5
+Hospital 1,FrecUso,frequency,C/MES,4
+Hospital 1,FrecUso,frequency,DE-CO-0 AC,4
+Hospital 1,FrecUso,frequency,DE-CO-CE A,4
+Hospital 1,FrecUso,frequency,FR_INDIV,4
+Hospital 1,FrecUso,frequency,0-0-CE AC,3
+Hospital 1,FrecUso,frequency,0-CO-CE,3
+Hospital 1,FrecUso,frequency,17:00,3
+Hospital 1,FrecUso,frequency,"LU,JU",3
+Hospital 1,FrecUso,frequency,21:00,2
+Hospital 1,FrecUso,frequency,C/24H(9H),2
+Hospital 1,FrecUso,frequency,C/6H V,2
+Hospital 1,FrecUso,frequency,C/VIERNES,2
+Hospital 1,FrecUso,frequency,0-CO-0 AC,1
+Hospital 1,FrecUso,frequency,12:00,1
+Hospital 1,FrecUso,frequency,"22,7H",1
+Hospital 1,FrecUso,frequency,C/12H I,1
+Hospital 1,FrecUso,frequency,C/2 MESES,1
+Hospital 1,FrecUso,frequency,C/4H-N,1
+Hospital 1,FrecUso,frequency,C/5 DIAS,1
+Hospital 1,FrecUso,frequency,C/6 MESES,1
+Hospital 1,FrecUso,frequency,C/8H NEB,1
+Hospital 1,FrecUso,frequency,C/8H V,1
+Hospital 1,FrecUso,frequency,C/JUEVES,1
+Hospital 1,FrecUso,frequency,DE-CO-CE-N,1
+Hospital 1,FrecUso,frequency,"LU,MI,VI,S",1
+Hospital 1,idViaAdm,route,100,1651
+Hospital 1,idViaAdm,route,150,724
+Hospital 1,idViaAdm,route,350,397
+Hospital 1,idViaAdm,route,140,311
+Hospital 1,idViaAdm,route,221,103
+Hospital 1,idViaAdm,route,205,21
+Hospital 1,idViaAdm,route,400,12
+Hospital 1,idViaAdm,route,226,9
+Hospital 1,idViaAdm,route,223,8
+Hospital 1,idViaAdm,route,120,7
+Hospital 1,idViaAdm,route,214,7
+Hospital 1,idViaAdm,route,300,6
+Hospital 1,idViaAdm,route,600,5
+Hospital 1,idViaAdm,route,235,4
+Hospital 1,idViaAdm,route,110,3
+Hospital 1,idViaAdm,route,201,2
+Hospital 1,idViaAdm,route,234,2
+Hospital 1,idViaAdm,route,900,2
+Hospital 1,idViaAdm,route,700,1
+Hospital 2,frecuencia_farmaco,frequency,Cada 24 horas,1198
+Hospital 2,frecuencia_farmaco,frequency,Cada 8 horas,545
+Hospital 2,frecuencia_farmaco,frequency,Cada 12 horas,332
+Hospital 2,frecuencia_farmaco,frequency,Dosis unica,291
+Hospital 2,frecuencia_farmaco,frequency,Dos veces al día: desayuno y cena,216
+Hospital 2,frecuencia_farmaco,frequency,Administración Continuo,171
+Hospital 2,frecuencia_farmaco,frequency,Cada 24 horas al acostarse,69
+Hospital 2,frecuencia_farmaco,frequency,Cada 6 horas,56
+Hospital 2,frecuencia_farmaco,frequency,Desayuno  Comida y Cena,50
+Hospital 2,frecuencia_farmaco,frequency,A las 9:00 horas,34
+Hospital 2,frecuencia_farmaco,frequency,Cada 24 horas (Variable),14
+Hospital 2,frecuencia_farmaco,frequency,Cada 48 horas (17:00),10
+Hospital 2,frecuencia_farmaco,frequency,Cada 72 horas,9
+Hospital 2,frecuencia_farmaco,frequency,A las 23:00 horas,7
+Hospital 2,frecuencia_farmaco,frequency,Tres veces al día  antes las comidas,7
+Hospital 2,frecuencia_farmaco,frequency,Antes del desayuno y la comida,6
+Hospital 2,frecuencia_farmaco,frequency,Dos veces al día: desayuno y comida,6
+Hospital 2,frecuencia_farmaco,frequency,Cada 4 horas,5
+Hospital 2,frecuencia_farmaco,frequency,A  las 13:00 horas,4
+Hospital 2,frecuencia_farmaco,frequency,Cada 2 semanas,4
+Hospital 2,frecuencia_farmaco,frequency,A las 07:00 horas,3
+Hospital 2,frecuencia_farmaco,frequency,Cada 24 horas (9h),3
+Hospital 2,frecuencia_farmaco,frequency,Comida y cena,3
+Hospital 2,frecuencia_farmaco,frequency,A las 21:00 horas,2
+Hospital 2,frecuencia_farmaco,frequency,Antes de la comida,2
+Hospital 2,frecuencia_farmaco,frequency,Cada 6 h sólo para insulina rápida,2
+Hospital 2,frecuencia_farmaco,frequency,Cada lunes a la 8:00,2
+Hospital 2,frecuencia_farmaco,frequency,Cada mes,2
+Hospital 2,frecuencia_farmaco,frequency,Cada semana,2
+Hospital 2,frecuencia_farmaco,frequency,A las 05:00 horas,1
+Hospital 2,frecuencia_farmaco,frequency,A las 17:00 horas,1
+Hospital 2,frecuencia_farmaco,frequency,A las 19:00 horas,1
+Hospital 2,frecuencia_farmaco,frequency,Cada 3 semanas,1
+Hospital 2,frecuencia_farmaco,frequency,Cada 48 horas (Variable),1
+Hospital 2,frecuencia_farmaco,frequency,Cada 6 meses,1
+Hospital 2,frecuencia_farmaco,frequency,Cada 8 horas (Variable),1
+Hospital 2,frecuencia_farmaco,frequency,En el desayuno y al acostarse,1
+Hospital 2,frecuencia_farmaco,frequency,Tres veces al día y al acostarse,1
+Hospital 2,via_administracion,route,vía oral,1306
+Hospital 2,via_administracion,route,vía intravenosa,748
+Hospital 2,via_administracion,route,perfusión intravenosa,570
+Hospital 2,via_administracion,route,vía subcutánea,320
+Hospital 2,via_administracion,route,vía inhalatoria,59
+Hospital 2,via_administracion,route,nebulización,15
+Hospital 2,via_administracion,route,vía transdérmica,12
+Hospital 2,via_administracion,route,uso cutáneo,7
+Hospital 2,via_administracion,route,vía bucal,7
+Hospital 2,via_administracion,route,vía sublingual,6
+Hospital 2,via_administracion,route,vía nasal,4
+Hospital 2,via_administracion,route,vía intramuscular,3
+Hospital 2,via_administracion,route,vía oftálmica,3
+Hospital 2,via_administracion,route,vía rectal,3
+Hospital 2,via_administracion,route,sonda nasogastrica,1
+Hospital 3,frec_snomed,frequency,229797004,531
+Hospital 3,frec_snomed,frequency,396125000,363
+Hospital 3,frec_snomed,frequency,307469008,279
+Hospital 3,frec_snomed,frequency,421589008,165
+Hospital 3,frec_snomed,frequency,307486002,143
+Hospital 3,frec_snomed,frequency,307470009,115
+Hospital 3,frec_snomed,frequency,307468000,56
+Hospital 3,frec_snomed,frequency,396146009,43
+Hospital 3,frec_snomed,frequency,396142006,41
+Hospital 3,frec_snomed,frequency,229799001,13
+Hospital 3,frec_snomed,frequency,261754007,9
+Hospital 3,frec_snomed,frequency,396145008,9
+Hospital 3,frec_snomed,frequency,396131002,8
+Hospital 3,frec_snomed,frequency,396143001,7
+Hospital 3,frec_snomed,frequency,225756002,6
+Hospital 3,frec_snomed,frequency,225769003,3
+Hospital 3,frec_snomed,frequency,422231003,3
+Hospital 3,frec_snomed,frequency,444763000,1
+Hospital 3,route_snomed,route,26643006,844
+Hospital 3,route_snomed,route,47625008,523
+Hospital 3,route_snomed,route,34206005,284
+Hospital 3,route_snomed,route,447694001,88
+Hospital 3,route_snomed,route,445141005,27
+Hospital 3,route_snomed,route,14152002,11
+Hospital 3,route_snomed,route,54471007,6
+Hospital 3,route_snomed,route,37839007,4
+Hospital 3,route_snomed,route,54485002,3
+Hospital 3,route_snomed,route,45890007,2
+Hospital 3,route_snomed,route,78421000,2
+Hospital 3,route_snomed,route,127492001,1
