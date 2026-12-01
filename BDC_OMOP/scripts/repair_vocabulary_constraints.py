@@ -1,9 +1,16 @@
-"""Add the vocabulary uniqueness PostgreSQL needs for two official foreign keys.
+"""Historical helper used during the first PostgreSQL load.
 
-The official CDM v5.4.3 primary-key script does not declare a unique constraint
-on vocabulary.vocabulary_id. The two official foreign keys stay in the official
-file. This script does not edit that file, does not reload data, and does not
-open any database other than bdc_omop.
+The original load applied 176 of 178 official foreign keys. The two missing
+keys needed UNIQUE(vocabulary_id) on omop.vocabulary. This script added that
+local uniqueness constraint and then applied the two official statements.
+
+For a new installation, do not run this script. postgres_load.py now creates
+uq_vocabulary_vocabulary_id before the official foreign keys and fails if any
+required constraint cannot be applied.
+
+This file is kept only as evidence of the earlier repair procedure.
+It does not edit the official OMOP SQL files and does not open any database
+other than bdc_omop.
 
 The password comes from PGHOST, PGPORT, PGUSER, and PGPASSWORD. It is not stored.
 """
@@ -15,14 +22,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from postgres_load import connect, connection_settings, sql_statements
+from postgres_load import UNIQUE_VOCABULARY_CONSTRAINT, connect, connection_settings, ensure_vocabulary_unique, sql_statements
 
 DATABASE_NAME = "bdc_omop"
 PENDING = (
     "fpk_concept_vocabulary_id",
     "fpk_source_to_concept_map_target_vocabulary_id",
 )
-UNIQUE_NAME = "uq_vocabulary_vocabulary_id"
 
 
 def official_statement(name: str) -> str:
@@ -33,49 +39,18 @@ def official_statement(name: str) -> str:
 
 
 def main() -> int:
+    print(
+        "NOTE: For a new installation use postgres_load.py only. "
+        "This script remains for the historical repair path.",
+        flush=True,
+    )
     connection = connect(connection_settings(), DATABASE_NAME)
     try:
         with connection.cursor() as cursor:
             cursor.execute("SELECT current_database()")
             if cursor.fetchone()[0] != DATABASE_NAME:
                 raise RuntimeError("The connection is not the project database. Nothing was changed.")
-            cursor.execute(
-                """
-                SELECT count(*),
-                       count(DISTINCT vocabulary_id),
-                       count(*) FILTER (WHERE vocabulary_id IS NULL)
-                FROM omop.vocabulary
-                """
-            )
-            rows, distinct, nulls = cursor.fetchone()
-            cursor.execute(
-                """
-                SELECT count(*)
-                FROM omop.concept
-                LEFT JOIN omop.vocabulary ON vocabulary.vocabulary_id = concept.vocabulary_id
-                WHERE vocabulary.vocabulary_id IS NULL
-                """
-            )
-            missing = cursor.fetchone()[0]
-        print(f"vocabulary rows {rows}, distinct vocabulary_id {distinct}, null vocabulary_id {nulls}")
-        print(f"concept rows with a missing vocabulary_id: {missing}")
-        if rows != distinct or nulls or missing:
-            raise RuntimeError("vocabulary_id is not a safe unique key. No constraint was added.")
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT 1 FROM pg_constraint WHERE conname = %s", (UNIQUE_NAME,))
-            exists = cursor.fetchone() is not None
-        if not exists:
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    """
-                    ALTER TABLE omop.vocabulary
-                    ADD CONSTRAINT uq_vocabulary_vocabulary_id UNIQUE (vocabulary_id)
-                    """
-                )
-            connection.commit()
-            print("Added uq_vocabulary_vocabulary_id.")
-        else:
-            print("uq_vocabulary_vocabulary_id already exists.")
+        print(f"{UNIQUE_VOCABULARY_CONSTRAINT}: {ensure_vocabulary_unique(connection)}", flush=True)
         for name in PENDING:
             with connection.cursor() as cursor:
                 cursor.execute("SELECT 1 FROM pg_constraint WHERE conname = %s", (name,))
@@ -96,7 +71,7 @@ def main() -> int:
                 WHERE conname = ANY(%s)
                 ORDER BY conname
                 """,
-                ([UNIQUE_NAME, *PENDING],),
+                ([UNIQUE_VOCABULARY_CONSTRAINT, *PENDING],),
             )
             found = cursor.fetchall()
         if len(found) != 3 or any(not row[2] for row in found):

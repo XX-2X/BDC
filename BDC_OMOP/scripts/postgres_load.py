@@ -9,6 +9,7 @@ An existing database is not overwritten.
 
 from __future__ import annotations
 
+# Standard library
 import csv
 import hashlib
 import os
@@ -19,22 +20,29 @@ from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+# Database driver
 import psycopg2
 from psycopg2 import sql
 
+# Project paths
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DDL_DIR = PROJECT_ROOT / "database" / "ddl"
 OUTPUT_DIR = PROJECT_ROOT / "data" / "output"
 REPORT_PATH = PROJECT_ROOT / "documentation" / "database_load_report.md"
+
+# Official CDM metadata
 CDM_TAG = "v5.4.3"
 CDM_COMMIT = "746a15e0fb36a95ba6cc0993737f1273bbad92f2"
 CDM_VERSION = "5.4"
 CDM_VERSION_CONCEPT_ID = 902983
 VOCABULARY_SHA256 = "c2cea6ab1339959d5b097c212a68462e879e72315046103f72d36c0f08f67248"
-VOCABULARY_VERSION = "CDM v6.0.0"
 EVALUATION_DATE = date(2026, 11, 29)
 DATABASE_NAME = "bdc_omop"
 SCHEMA = "omop"
+UNIQUE_VOCABULARY_CONSTRAINT = "uq_vocabulary_vocabulary_id"
+EXPECTED_PRIMARY_KEYS = 27
+EXPECTED_INDEXES = 102
+EXPECTED_FOREIGN_KEYS = 178
 
 VOCABULARY_FILES = (
     "VOCABULARY.csv",
@@ -80,6 +88,7 @@ BANNED_TOKENS = {"NULL", "None", "nan", "NaN", "<NA>", "NaT"}
 
 
 def connection_settings() -> dict:
+    # Database connection settings from the environment
     password = os.environ.get("PGPASSWORD", "")
     if not password:
         raise SystemExit(
@@ -151,6 +160,7 @@ def sql_statements(filename: str) -> list[str]:
 
 
 def apply_statements(connection, filename: str) -> tuple[list[str], list[str]]:
+    """Apply every official SQL statement. Failures are collected and reported."""
     applied = []
     failed = []
     for statement in sql_statements(filename):
@@ -163,6 +173,54 @@ def apply_statements(connection, filename: str) -> tuple[list[str], list[str]]:
             connection.rollback()
             failed.append(f"{statement.splitlines()[0][:160]} :: {exc}".replace("\n", " "))
     return applied, failed
+
+
+def ensure_vocabulary_unique(connection) -> str:
+    """Add UNIQUE(vocabulary_id) before the official vocabulary foreign keys.
+
+    The official v5.4.3 primary-key script does not declare this uniqueness.
+    Without it, PostgreSQL rejects two official foreign keys.
+    """
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT count(*),
+                   count(DISTINCT vocabulary_id),
+                   count(*) FILTER (WHERE vocabulary_id IS NULL)
+            FROM omop.vocabulary
+            """
+        )
+        rows, distinct, nulls = cursor.fetchone()
+        cursor.execute(
+            """
+            SELECT count(*)
+            FROM omop.concept
+            LEFT JOIN omop.vocabulary ON vocabulary.vocabulary_id = concept.vocabulary_id
+            WHERE vocabulary.vocabulary_id IS NULL
+            """
+        )
+        missing = cursor.fetchone()[0]
+    if rows != distinct or nulls or missing:
+        raise RuntimeError(
+            "vocabulary_id is not a safe unique key. "
+            f"rows={rows}, distinct={distinct}, nulls={nulls}, "
+            f"concept rows with missing vocabulary_id={missing}. "
+            "No constraint was added."
+        )
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT 1 FROM pg_constraint WHERE conname = %s", (UNIQUE_VOCABULARY_CONSTRAINT,))
+        exists = cursor.fetchone() is not None
+    if exists:
+        return "already exists"
+    with connection.cursor() as cursor:
+        cursor.execute(
+            """
+            ALTER TABLE omop.vocabulary
+            ADD CONSTRAINT uq_vocabulary_vocabulary_id UNIQUE (vocabulary_id)
+            """
+        )
+    connection.commit()
+    return "added"
 
 
 def table_columns(connection, table: str) -> list[str]:
@@ -245,6 +303,7 @@ def copy_vocabulary(connection, archive: zipfile.ZipFile, filename: str) -> tupl
 
 
 def insert_cdm_source(connection) -> None:
+    # Populate CDM_SOURCE from the loaded vocabulary metadata
     with connection.cursor() as cursor:
         cursor.execute(
             """
@@ -260,19 +319,27 @@ def insert_cdm_source(connection) -> None:
         name, standard, invalid, start, end = row
         if name != "OMOP CDM Version 5.4.3" or standard != "S" or invalid is not None or not (start <= EVALUATION_DATE <= end):
             raise RuntimeError(f"CDM version concept {CDM_VERSION_CONCEPT_ID} is not the current standard concept: {row}.")
-        cursor.execute("SELECT vocabulary_version FROM omop.vocabulary WHERE vocabulary_id = 'CDM'")
-        vocabulary_version = cursor.fetchone()[0]
-        if vocabulary_version != VOCABULARY_VERSION:
-            raise RuntimeError(f"CDM vocabulary version is {vocabulary_version}, not {VOCABULARY_VERSION}.")
+        # Official CDM guidance: global vocabulary version comes from vocabulary_id = 'None'
+        cursor.execute(
+            "SELECT vocabulary_version FROM omop.vocabulary WHERE vocabulary_id = 'None'"
+        )
+        found = cursor.fetchone()
+        if found is None or found[0] is None or str(found[0]).strip() == "":
+            raise RuntimeError("vocabulary_id 'None' has no vocabulary_version in VOCABULARY.")
+        vocabulary_version = str(found[0]).strip()
         if len(vocabulary_version) > 20:
-            raise RuntimeError("vocabulary_version does not fit the official varchar(20). It was not truncated.")
+            raise RuntimeError(
+                f"vocabulary_version {vocabulary_version!r} does not fit the official varchar(20). "
+                "It was not truncated."
+            )
         built = date.today()
         description = (
             "Clinical records from three hospitals transformed to OMOP CDM 5.4. "
             "The source files do not name a data-owning institution and do not contain an extraction date. "
             "cdm_holder is the project name. source_release_date is the date this CDM was built, "
             "the same date as cdm_release_date, because the official column is required. "
-            f"The vocabulary package labels its CDM vocabulary as {VOCABULARY_VERSION}. "
+            f"The global vocabulary package version is {vocabulary_version} "
+            "(from vocabulary.vocabulary_id = 'None'). "
             "OBSERVATION_PERIOD, PROVIDER, CARE_SITE, and LOCATION were not created from the source."
         )
         cursor.execute(
@@ -696,6 +763,7 @@ def write_report(settings: dict, version: str, counts: dict, durations: dict, ap
     lines.extend(["", "## CDM_SOURCE"])
     for key, value in cdm_source.items():
         lines.append(f"- {key}: {value}")
+    vocabulary_version = cdm_source.get("vocabulary_version", "")
     lines.extend([
         "",
         "## Metadata decisions",
@@ -703,7 +771,8 @@ def write_report(settings: dict, version: str, counts: dict, durations: dict, ap
         "- source_release_date is an administrative placeholder. It uses the CDM build date because the source files do not contain the hospital extraction date. It is not that extraction date.",
         f"- cdm_version is {CDM_VERSION}. This is the clinical model version.",
         f"- cdm_version_concept_id is {CDM_VERSION_CONCEPT_ID}, verified in the loaded CONCEPT table as OMOP CDM Version 5.4.3.",
-        f"- vocabulary_version is {VOCABULARY_VERSION}. This is the vocabulary package label, not the CDM schema version.",
+        f"- vocabulary_version is {vocabulary_version}. It comes from vocabulary.vocabulary_id = 'None', not from vocabulary_id = 'CDM'.",
+        f"- Local PostgreSQL compatibility constraint: {UNIQUE_VOCABULARY_CONSTRAINT} on omop.vocabulary(vocabulary_id).",
         "",
         "## Out-of-scope tables",
         "- OBSERVATION_PERIOD, PROVIDER, CARE_SITE, and LOCATION remain empty. They were not invented.",
@@ -714,7 +783,7 @@ def write_report(settings: dict, version: str, counts: dict, durations: dict, ap
         "- No official constraint was removed. A statement that PostgreSQL rejected is listed above with its error.",
         "- No source row was deleted to make a constraint pass.",
         "- Text values longer than an official varchar limit stop the load. They are not truncated.",
-        "- DQD has not been executed.",
+        "- A failed primary key, index, or foreign key stops the load with a non-zero exit code.",
         "",
     ])
     REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
@@ -798,6 +867,8 @@ def validate_existing() -> int:
 def main() -> int:
     if "--validate-only" in sys.argv:
         return validate_existing()
+
+    # Database connection
     settings = connection_settings()
     created = ensure_database(settings)
     connection = connect(settings, DATABASE_NAME)
@@ -819,11 +890,15 @@ def main() -> int:
             cursor.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema = 'omop'")
             if cursor.fetchone()[0]:
                 raise SystemExit("Schema omop already has tables. Nothing was overwritten.")
+
+        # Create OMOP tables
         print("Creating official CDM tables.", flush=True)
         for statement in sql_statements("OMOPCDM_postgresql_5.4_ddl.sql"):
             with connection.cursor() as cursor:
                 cursor.execute(statement)
         connection.commit()
+
+        # Load Athena vocabularies
         archive_path = vocabulary_zip()
         print(f"Vocabulary SHA-256 verified: {vocabulary_sha256(archive_path)}", flush=True)
         with zipfile.ZipFile(archive_path) as archive:
@@ -843,6 +918,8 @@ def main() -> int:
                 print(f"{filename}: {counts[filename]} in {durations[filename]:.1f}s", flush=True)
                 if loaded != source_rows:
                     raise RuntimeError(f"{filename} loaded {loaded} rows from {source_rows} source rows.")
+
+        # Load clinical tables
         for filename in CLINICAL_FILES:
             table = filename[:-4].lower()
             print(f"Loading {filename}.", flush=True)
@@ -853,18 +930,68 @@ def main() -> int:
             print(f"{filename}: {counts[filename]} in {durations[filename]:.1f}s", flush=True)
             if loaded != source_rows:
                 raise RuntimeError(f"{filename} loaded {loaded} rows from {source_rows} source rows.")
+
+        # Populate CDM_SOURCE
         insert_cdm_source(connection)
         counts["cdm_source"] = scalar(connection, "SELECT count(*) FROM omop.cdm_source")
+
+        # Apply primary keys and indexes
         for filename in (
             "OMOPCDM_postgresql_5.4_primary_keys.sql",
             "OMOPCDM_postgresql_5.4_indices.sql",
-            "OMOPCDM_postgresql_5.4_constraints.sql",
         ):
             print(f"Applying {filename}.", flush=True)
             applied[filename], failed[filename] = apply_statements(connection, filename)
-            print(f"{filename}: {len(applied[filename])} applied, {len(failed[filename])} not applied.", flush=True)
+            print(
+                f"{filename}: {len(applied[filename])} applied, {len(failed[filename])} not applied.",
+                flush=True,
+            )
+
+        # PostgreSQL needs UNIQUE(vocabulary_id) before two official foreign keys
+        print("Ensuring vocabulary_id uniqueness.", flush=True)
+        unique_status = ensure_vocabulary_unique(connection)
+        print(f"{UNIQUE_VOCABULARY_CONSTRAINT}: {unique_status}", flush=True)
+        counts[UNIQUE_VOCABULARY_CONSTRAINT] = unique_status
+
+        # Apply foreign key constraints
+        constraints_file = "OMOPCDM_postgresql_5.4_constraints.sql"
+        print(f"Applying {constraints_file}.", flush=True)
+        applied[constraints_file], failed[constraints_file] = apply_statements(connection, constraints_file)
+        print(
+            f"{constraints_file}: {len(applied[constraints_file])} applied, "
+            f"{len(failed[constraints_file])} not applied.",
+            flush=True,
+        )
+
+        constraint_problems = []
+        for filename, items in failed.items():
+            if items:
+                constraint_problems.append(f"{filename}: {len(items)} statements were not applied.")
+                for item in items:
+                    constraint_problems.append(f"  {item}")
+        if len(applied.get("OMOPCDM_postgresql_5.4_primary_keys.sql", [])) != EXPECTED_PRIMARY_KEYS:
+            constraint_problems.append(
+                "Expected "
+                f"{EXPECTED_PRIMARY_KEYS} primary keys, "
+                f"applied {len(applied.get('OMOPCDM_postgresql_5.4_primary_keys.sql', []))}."
+            )
+        if len(applied.get("OMOPCDM_postgresql_5.4_indices.sql", [])) != EXPECTED_INDEXES:
+            constraint_problems.append(
+                "Expected "
+                f"{EXPECTED_INDEXES} indexes, "
+                f"applied {len(applied.get('OMOPCDM_postgresql_5.4_indices.sql', []))}."
+            )
+        if len(applied.get(constraints_file, [])) != EXPECTED_FOREIGN_KEYS:
+            constraint_problems.append(
+                "Expected "
+                f"{EXPECTED_FOREIGN_KEYS} foreign keys, "
+                f"applied {len(applied.get(constraints_file, []))}."
+            )
+
+        # Validate database contents
         problems = validate(connection)
         problems.extend(compare_clinical(connection))
+        problems.extend(constraint_problems)
         with connection.cursor() as cursor:
             cursor.execute(
                 """
@@ -888,7 +1015,7 @@ def main() -> int:
         finished = True
         print(f"Wrote {REPORT_PATH}", flush=True)
         if problems:
-            print("Validation differences:", flush=True)
+            print("Validation or constraint failures:", flush=True)
             for problem in problems:
                 print(problem, flush=True)
             return 1

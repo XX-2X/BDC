@@ -1,62 +1,82 @@
 # Database load report
 
+This report describes the PostgreSQL load of `bdc_omop`. It distinguishes the original load, the later code improvements, and the metadata still pending on the existing database.
+
 ## PostgreSQL environment
-- Server version: PostgreSQL 17.4 on x86_64-windows, compiled by msvc-19.42.34436, 64-bit
+
+- Server version: PostgreSQL 17.4 on x86_64-windows
 - Host: 127.0.0.1:5432
 - User: postgres
-- Database: bdc_omop
-- Schemas: omop, results
-- Other databases on this server were not opened or modified.
-- The password is not recorded here.
+- Database: `bdc_omop`
+- Schemas: `omop`, `results`
+- Other databases on this server were not opened or modified
+- The password is not recorded here
 
 ## Official DDL
+
 - OHDSI/CommonDataModel v5.4.3
-- Commit: 746a15e0fb36a95ba6cc0993737f1273bbad92f2
-- Files: OMOPCDM_postgresql_5.4_ddl.sql, primary keys, constraints, and indices.
+- Commit: `746a15e0fb36a95ba6cc0993737f1273bbad92f2`
+- Files: `OMOPCDM_postgresql_5.4_ddl.sql`, primary keys, constraints, and indices
+- The official SQL files were not edited
 
 ## Vocabulary package
-- SHA-256: c2cea6ab1339959d5b097c212a68462e879e72315046103f72d36c0f08f67248
-- The hash was calculated from the zip on disk before the strengthened validation and matches the approved value.
-- The previous vocabulary package without RxNorm was not used.
 
-## Row counts
-- VOCABULARY.csv: source 48, loaded 48, 0.0 seconds
-- DOMAIN.csv: source 50, loaded 50, 0.0 seconds
-- CONCEPT_CLASS.csv: source 433, loaded 433, 0.0 seconds
-- RELATIONSHIP.csv: source 724, loaded 724, 0.0 seconds
-- CONCEPT.csv: source 4682541, loaded 4682541, 18.0 seconds
-- CONCEPT_RELATIONSHIP.csv: source 38881954, loaded 38881954, 71.2 seconds
-- CONCEPT_SYNONYM.csv: source 2517632, loaded 2517632, 4.1 seconds
-- CONCEPT_ANCESTOR.csv: source 38971155, loaded 38971155, 28.9 seconds
-- DRUG_STRENGTH.csv: source 2966568, loaded 2966568, 7.0 seconds
-- PERSON.csv: source 300, loaded 300, 0.1 seconds
-- DEATH.csv: source 40, loaded 40, 0.0 seconds
-- VISIT_OCCURRENCE.csv: source 1825, loaded 1825, 0.0 seconds
-- CONDITION_OCCURRENCE.csv: source 10580, loaded 10580, 0.1 seconds
-- MEASUREMENT.csv: source 12218, loaded 12218, 0.2 seconds
-- DRUG_EXPOSURE.csv: source 8301, loaded 8301, 0.1 seconds
-- Clinical total: 33264
-- cdm_source: 1
+- SHA-256: `c2cea6ab1339959d5b097c212a68462e879e72315046103f72d36c0f08f67248`
+- Global vocabulary version from `vocabulary_id = 'None'`: `v5.0 29-AUG-26`
+- The earlier package without RxNorm was not used
 
-## Constraints and indexes
-- OMOPCDM_postgresql_5.4_primary_keys.sql: 27 applied, 0 not applied
-- OMOPCDM_postgresql_5.4_indices.sql: 102 applied, 0 not applied
-- OMOPCDM_postgresql_5.4_constraints.sql during the load: 176 applied, 2 not applied
-- The two statements that PostgreSQL rejected were `fpk_concept_vocabulary_id` and `fpk_source_to_concept_map_target_vocabulary_id`. Both reference `vocabulary(vocabulary_id)`. The official v5.4.3 primary-key script does not declare a primary key or unique constraint on that column, and the official index is not unique. The official SQL files were not edited and no row was deleted.
-- Before adding a local constraint, the loaded table was checked again: 48 rows, 48 distinct `vocabulary_id` values, no null `vocabulary_id`, and no `concept` row pointing at a missing `vocabulary_id`.
-- `scripts/repair_vocabulary_constraints.py` then added `uq_vocabulary_vocabulary_id` on `omop.vocabulary(vocabulary_id)` and executed only those two official statements. All three constraints are validated. This unique constraint is a PostgreSQL compatibility correction. It is not part of the official v5.4.3 DDL. 
+## Original load results
 
-## Validation
-- `scripts/validate_database.py` was run on the existing database. It did not reload tables.
-- Row counts match the exported CSVs. The cell-by-cell comparison of the six clinical tables found no difference.
-- Primary keys are unique. Clinical rows point at an existing person, and populated visit identifiers point at that person's visit.
-- Every official NOT NULL column in the six clinical tables is populated.
-- Every non-zero concept identifier in those tables exists in `concept`. Source concepts are not required to be standard or current.
-- Non-zero standard targets were checked with `standard_concept IS DISTINCT FROM 'S'`, so a SQL NULL in that flag is a failure. `measurement.unit_concept_id` is included and must be a current standard Unit concept when it is not zero.
-- `concept_id` 0 remains the loaded "No matching concept" row. Required concept fields use 0 when the source has no standard concept. Nullable fields stay SQL NULL when the source does not provide them. Unknown person, visit, provider, care site, and event identifiers are not stored as 0.
-- Where a datetime is present, its calendar date matches the corresponding date column, including recorded times of 00:00:00. Birth datetime matches year, month, and day.
+These counts and constraints describe the load that created the current database.
 
-## CDM_SOURCE
+### Clinical tables
+
+| Table | Rows |
+|---|---:|
+| PERSON | 300 |
+| DEATH | 40 |
+| VISIT_OCCURRENCE | 1825 |
+| CONDITION_OCCURRENCE | 10580 |
+| MEASUREMENT | 12218 |
+| DRUG_EXPOSURE | 8301 |
+| Clinical total | 33264 |
+| CDM_SOURCE | 1 |
+
+### Vocabulary tables
+
+| File | Loaded rows |
+|---|---:|
+| VOCABULARY.csv | 48 |
+| DOMAIN.csv | 50 |
+| CONCEPT_CLASS.csv | 433 |
+| RELATIONSHIP.csv | 724 |
+| CONCEPT.csv | 4682541 |
+| CONCEPT_RELATIONSHIP.csv | 38881954 |
+| CONCEPT_SYNONYM.csv | 2517632 |
+| CONCEPT_ANCESTOR.csv | 38971155 |
+| DRUG_STRENGTH.csv | 2966568 |
+
+### Constraints and indexes after the original load
+
+- Primary keys: 27 applied
+- Official indexes: 102 applied
+- Official foreign keys during the first load: 176 applied, 2 not applied
+- The two rejected statements were `fpk_concept_vocabulary_id` and `fpk_source_to_concept_map_target_vocabulary_id`
+- Cause: the official v5.4.3 primary-key script does not declare uniqueness on `vocabulary.vocabulary_id`
+- `scripts/repair_vocabulary_constraints.py` then added `uq_vocabulary_vocabulary_id` and applied those two official foreign keys
+- After that repair, the database had 178 foreign keys plus the local UNIQUE constraint
+
+### Validation of the original load
+
+- `scripts/validate_database.py` matched the six clinical tables to the exported CSV files
+- Primary keys were unique
+- Clinical rows pointed at an existing person, and populated visit identifiers pointed at that person's visit
+- Required concept fields used `0` when no standard concept was available; nullable fields stayed SQL NULL when the source did not provide them
+
+### CDM_SOURCE as stored in the current database
+
+These values are still present in the existing `bdc_omop` database. They have not been rewritten by the later code changes.
+
 - cdm_source_name: BDC_OMOP
 - cdm_source_abbreviation: BDC
 - cdm_holder: BDC_OMOP
@@ -64,38 +84,56 @@
 - cdm_release_date: 2026-11-30
 - cdm_version: 5.4
 - cdm_version_concept_id: 902983
-- vocabulary_version: CDM v6.0.0
+- vocabulary_version: `CDM v6.0.0`
 
-## Metadata decisions
-- cdm_holder is BDC_OMOP. The source files do not name a data-owning institution.
-- source_release_date is an administrative placeholder. OMOP defines it as the source extraction date, and the hospital files do not contain that date. The stored value is the CDM build date, 2026-11-30, the same value as cdm_release_date. It is not the hospital extraction date.
-- cdm_version is 5.4. This is the clinical model version.
-- cdm_version_concept_id is 902983, verified in the loaded CONCEPT table as OMOP CDM Version 5.4.3.
-- vocabulary_version is CDM v6.0.0. This is the vocabulary package label, not the CDM schema version.
+Notes:
+
+- `cdm_holder` is the project name because the source files do not name a data-owning institution
+- `source_release_date` is an administrative placeholder equal to the CDM build date; it is not the hospital extraction date
+- `cdm_version` is the clinical model version 5.4
+- The stored `vocabulary_version` was taken from `vocabulary_id = 'CDM'` during the original load
+
+## Code improvements after the original load
+
+These changes are in the repository. They affect future loads. They have not been applied by reloading the existing database.
+
+1. `postgres_load.py` now reads `CDM_SOURCE.vocabulary_version` from:
+
+   ```sql
+   SELECT vocabulary_version
+   FROM omop.vocabulary
+   WHERE vocabulary_id = 'None'
+   ```
+
+   For the approved Athena package, that value is `v5.0 29-AUG-26`.
+
+2. `postgres_load.py` now creates `uq_vocabulary_vocabulary_id` before applying the official foreign keys, so a new installation can apply all 178 foreign keys without a separate repair step.
+
+3. If a required primary key, index, or foreign key cannot be applied, the loader exits with a non-zero status and does not treat the load as fully successful.
+
+4. `repair_vocabulary_constraints.py` is kept only as historical evidence. It is not required for a new installation.
+
+## Pending change on the existing database
+
+The current `bdc_omop.cdm_source.vocabulary_version` still contains `CDM v6.0.0`.
+
+A future reload with the updated loader would store `v5.0 29-AUG-26` instead. That update has not been applied yet, because this review does not reload or rewrite the existing database.
+
+The UNIQUE vocabulary constraint and the two previously missing foreign keys are already present in the current database from the earlier repair.
 
 ## Out-of-scope tables
-- OBSERVATION_PERIOD, PROVIDER, CARE_SITE, and LOCATION remain empty. They were not invented.
-- CONCEPT_METADATA, CONCEPT_RELATIONSHIP_METADATA, and PACK_CONTENT are present in the Athena package. They are not tables in the official CDM v5.4.3 DDL, so they were not loaded into omop.
-- Lineage and data-quality files remain CSV files. They were not added to the official CDM tables.
+
+- `OBSERVATION_PERIOD`, `PROVIDER`, `CARE_SITE`, and `LOCATION` remain empty
+- Athena files `CONCEPT_METADATA.csv`, `CONCEPT_RELATIONSHIP_METADATA.csv`, and `PACK_CONTENT.csv` were not loaded because they are not part of the official CDM v5.4.3 DDL
+- Lineage and data-quality files remain CSV outputs
 
 ## Loading limitations
-- No official constraint was removed. A statement that PostgreSQL rejected is listed above with its error.
-- No source row was deleted to make a constraint pass.
-- Text values longer than an official varchar limit stop the load. They are not truncated.
-- Some Athena concept names contain a double quote. The vocabulary COPY uses a quote character that does not occur in those files, so the quote stays inside the name and the tab delimiter is preserved.
-- The first DQD execution is recorded in documentation/dqd_initial_assessment.md. The six clinical tables were not changed by that run.
 
-## DQD environment
-- R 4.6.1 (2026-06-24) is installed at C:/Program Files/R/R-4.6.1/bin/Rscript.exe. It is not on PATH. R 4.3.1 is also installed and was not used.
-- User library: C:/Users/30678/AppData/Local/R/win-library/4.6.
-- Installed versions: DatabaseConnector 8.0.0, SqlRender 1.20.0, ParallelLogger 3.5.1, DataQualityDashboard 2.9.1. They were built under R 4.6.2 and load under R 4.6.1.
-- Java 22 (build 22+36-2370). JDBC driver postgresql-42.7.3.jar, 1089312 bytes, in database/jdbc.
-- The results schema was empty before execution. The six clinical tables were not modified for this run.
-- scripts/run_dqd.R passes arguments that exist on the installed executeDqChecks: cdmVersion 5.4, schemas omop and results, source name BDC_OMOP, and check levels TABLE, FIELD, and CONCEPT. Default thresholds and the default table exclusions are unchanged.
+- No official constraint was removed to make the load pass
+- No source row was deleted to make a constraint pass
+- Text values longer than an official varchar limit stop the load; they are not truncated
+- Some Athena concept names contain a double quote, so vocabulary COPY uses a quote character that does not appear in those files
 
-## DQD execution
-- DataQualityDashboard 2.9.1 finished at 2026-11-30 21:38:34. Elapsed time 172.9 seconds. The metadata names the source BDC_OMOP.
-- Official overview: 2384 checks, 2309 passed, 75 threshold failures, 46 execution errors. The official pass percentage is 96.85% of all 2384 checks. That passed count includes not-applicable checks and the 46 execution errors, because only a threshold failure reduces it.
-- Evaluated without an error: 812 passed and 75 failed. 1451 checks were not applicable. The 46 errors are all missing COHORT and COHORT_DEFINITION tables in the results schema. They are not clinical quality failures.
-- The JSON and the results.dqdashboard_results table contain 2384 rows. The first CSV write used a doubled path and did not create a file. The CSV was then written from that same JSON. The baseline JSON was not regenerated.
-- scripts/view_dqd.R opens the baseline JSON with viewDqDashboard.
+## Related quality work
+
+DQD setup and the three preserved quality runs are documented under `documentation/dqd/` and the DQD assessment files. Those results are separate from this database-load report.
