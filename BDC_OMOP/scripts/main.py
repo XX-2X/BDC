@@ -8,6 +8,7 @@ Run from the project root:
     python scripts/main.py
 """
 
+# Standard Python libraries
 import hashlib
 import os
 import sys
@@ -15,13 +16,13 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
+# Data processing
 import pandas as pd
 
-from assess_semantics import sha256_file
+# OMOP table builders and validation functions
 from condition_occurrence import build_condition_occurrence, validate_condition_occurrence
 from drug_exposure import build_drug_exposure, validate_drug_exposure
 from measurement import build_measurement, validate_measurement
-from data_quality import ISSUE_TYPE_ORDER, collect_visit_issues, issue_frame, load_death_index
 from death import DEATH_COLUMNS, DEATH_SOURCES, build_death
 from person import (
     PERSON_COLUMNS,
@@ -34,6 +35,11 @@ from person import (
     read_source_csv,
 )
 from visit_occurrence import build_visit_occurrence, validate_visit_occurrence
+
+# Data quality checks
+from data_quality import ISSUE_TYPE_ORDER, collect_visit_issues, issue_frame, load_death_index
+
+# Athena vocabulary
 from vocabulary import find_vocabulary_zip
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
