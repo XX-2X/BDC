@@ -99,7 +99,7 @@ DEATH_CONCEPT_NULL = [
 
 
 def check(results: list, name: str, passed: bool, detail: str, blocking: bool = True) -> None:
-    """Record a check. Expected dataset counts are regression tests and do not block export."""
+    """Record a validation result and indicate if failure blocks export."""
     results.append({"name": name, "passed": bool(passed), "detail": detail, "blocking": blocking})
 
 
